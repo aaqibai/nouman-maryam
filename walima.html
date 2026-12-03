@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Nouman &amp; Maryam · Walima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Nastaliq+Urdu:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #4a1020; --ink2: #8a6a3e; --ivory: #f8f2e7;
+  --foil-dk: linear-gradient(100deg, #5a360a 0%, #9c6c22 16%, #d4ad5c 28%, #8e601c 42%, #5e3a0c 55%, #a87a2c 70%, #dcb766 82%, #6e4812 100%);
+  --foil: linear-gradient(100deg, #7a5218 0%, #c9a050 16%, #f6e3a6 28%, #d2a950 40%, #8c6020 54%, #d6ac55 68%, #fbedc0 80%, #a77a2e 100%); color-scheme: light; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #efe5d5; touch-action: none; -webkit-user-select: none; user-select: none; overscroll-behavior: none; }
+body { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--ink); }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; }
+.page { position: absolute; inset: 0; overflow: hidden; display: none; will-change: transform, opacity; }
+canvas, svg, .abs { position: absolute; left: 0; top: 0; }
+.t { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+.foil-dk { background: var(--foil-dk); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 3px 8px rgba(110,70,20,.22)); }
+.foil { background: var(--foil); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ur { font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; }
+.caps { font-weight: 700; letter-spacing: .32em; }
+.hint { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 700; font-size: 24px; letter-spacing: .34em; color: var(--ink2); opacity: 0; will-change: transform, opacity; }
+.hint svg { position: static; display: block; margin: 0 auto 8px; }
+/* every animated text and line-art piece gets its own GPU layer, so animating it never repaints the page */
+.t, #frame2, #rule, #seal4, #dots, .arrow { will-change: transform, opacity; }
+
+/* 1 · the jaali gate */
+#p1 { background: radial-gradient(80% 55% at 50% 45%, #f6eee2 0%, #ecdfcc 60%, #dccab0 100%); transform-origin: 540px 1040px; }
+#glow { left: 0; top: 0; width: 1080px; height: 1920px; }
+#jl, #jr { position: absolute; top: 0; width: 1080px; height: 1920px; left: 0; }
+#p1top { top: 132px; font-size: 54px; font-weight: 600; line-height: 1.8; }
+#p1inv { top: 1712px; font-style: italic; font-weight: 500; font-size: 46px; color: var(--ink); }
+#tap { top: 1790px; font-size: 26px; color: #7a5a30; will-change: opacity; }
+#gate { perspective: 1500px; perspective-origin: 540px 1040px; will-change: opacity; }
+.door { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; will-change: transform; }
+.door .dk { opacity: 0; will-change: opacity; }
+#dl { transform-origin: 160px 1040px; } #dr { transform-origin: 920px 1040px; }
+#medL, #medR { left: 390px; top: 890px; transform-origin: 150px 150px; will-change: transform; }
+#deco1, #deco2 { pointer-events: none; }
+#scr { left: 110px; top: 1084px; opacity: 0; transform-origin: 430px 106px; filter: drop-shadow(0 10px 18px rgba(90,50,10,.28)); will-change: transform, opacity; }
+#finger { position: absolute; left: 0; top: 0; width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,.5); border: 2.5px solid rgba(255,255,255,.95); box-shadow: 0 6px 22px rgba(90,50,10,.3); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+
+/* 2 · the card */
+#p2 { background: radial-gradient(90% 60% at 50% 40%, #fbf7ef 0%, #f4ebdc 60%, #e9dbc4 100%); }
+#bism { top: 206px; font-size: 50px; font-weight: 600; line-height: 1.8; }
+#tog { top: 352px; font-size: 26px; color: #6e4c22; }
+.name { font-style: italic; font-weight: 500; font-size: 214px; line-height: 1; color: var(--ink); }
+#n1 { top: 398px; } #n2 { top: 690px; }
+#amp { top: 608px; font-style: italic; font-weight: 500; font-size: 112px; line-height: 1; }
+#req { top: 950px; font-style: italic; font-weight: 500; font-size: 35px; line-height: 1.35; color: var(--ink2); white-space: normal; }
+#date { top: 1104px; height: 168px; }
+#date .side { position: absolute; top: 46px; width: 300px; font-weight: 700; font-size: 26px; letter-spacing: .3em; color: var(--ink2); }
+#date .side i { display: block; font-style: italic; font-weight: 500; letter-spacing: 0; font-size: 34px; color: var(--ink); margin-top: 6px; }
+#date .day { position: absolute; top: 0; left: 440px; width: 200px; font-weight: 600; font-size: 150px; line-height: 1.05; }
+#date .bar { position: absolute; top: 30px; width: 3px; height: 118px; background: linear-gradient(#8e601c00, #8e601c, #8e601c00); }
+#venue { top: 1300px; font-size: 27px; color: var(--ink); }
+#city { top: 1342px; font-style: italic; font-size: 36px; color: var(--ink2); }
+#cd { position: absolute; left: 0; top: 1438px; width: 1080px; height: 130px; }
+#cd .u { position: absolute; top: 0; width: 170px; text-align: center; }
+#cd .n { font-weight: 600; font-size: 72px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+#cd .l { font-weight: 700; font-size: 18px; letter-spacing: .34em; color: var(--ink2); margin-top: 8px; }
+#cd .sep { position: absolute; top: 26px; width: 12px; height: 12px; transform: rotate(45deg); background: #9c6c22; }
+#cdcap { top: 1586px; font-style: italic; font-size: 32px; color: var(--ink2); }
+#h2 { top: 1694px; }
+
+/* 3 · functions */
+#p3 { background: radial-gradient(90% 60% at 50% 45%, #fbf3ec 0%, #f2e2d8 70%, #e9d2c6 100%); }
+#p3h { top: 150px; font-size: 22px; color: var(--ink2); }
+#p3t { top: 186px; font-style: italic; font-weight: 500; font-size: 100px; color: var(--ink); }
+#rail { position: absolute; left: 0; top: 360px; width: 1080px; height: 1080px; perspective: 1800px; perspective-origin: 540px 520px; }
+.ev { position: absolute; top: 0; left: 240px; width: 600px; height: 1040px; transform-origin: 50% 50%; will-change: transform, opacity; }
+.ev .bgc { position: absolute; left: -80px; top: -80px; width: 760px; height: 1400px; }
+.ev .dim { position: absolute; left: 0; top: 0; width: 600px; height: 1040px; opacity: 0; will-change: opacity; pointer-events: none; }
+.ev .tx { position: absolute; left: 0; width: 600px; text-align: center; white-space: nowrap; }
+.ev .nm { top: 418px; font-style: italic; font-weight: 600; font-size: 124px; line-height: 1; }
+.ev .dt { top: 576px; font-weight: 700; font-size: 25px; letter-spacing: .26em; }
+.ev .vn { top: 620px; font-style: italic; font-weight: 500; font-size: 36px; }
+.ev .dl { top: 744px; font-weight: 700; font-size: 18px; letter-spacing: .36em; opacity: .9; }
+.ev .dr { top: 782px; font-weight: 700; font-size: 23px; letter-spacing: .2em; }
+.ev .dr i { display: inline-block; width: 24px; height: 24px; border-radius: 50%; margin: 0 4px; vertical-align: -4px; border: 1.5px solid rgba(201,160,80,.9); }
+.arrow { position: absolute; top: 820px; width: 92px; height: 92px; border-radius: 46px; border: 2.5px solid #9c6c22; background: rgba(255,250,240,.75); color: var(--ink); font-size: 54px; line-height: 84px; text-align: center; opacity: 0; z-index: 30; }
+#prev { left: 40px; } #next { left: 948px; }
+#dots { position: absolute; left: 0; width: 1080px; top: 1640px; text-align: center; opacity: 0; }
+#dots i { display: inline-block; width: 16px; height: 16px; margin: 0 9px; transform: rotate(45deg); border: 2.5px solid #9c6c22; }
+#h3 { top: 1724px; }
+
+/* 4 · venue */
+#p4 { background: radial-gradient(90% 60% at 50% 40%, #fbf7ef 0%, #f4ebdc 60%, #e9dbc4 100%); }
+#p4h { top: 160px; font-size: 22px; color: var(--ink2); }
+#p4t { top: 194px; font-style: italic; font-weight: 600; font-size: 92px; color: var(--ink); }
+#p4c { top: 304px; font-style: italic; font-size: 38px; color: var(--ink2); }
+#mapWin { position: absolute; left: 110px; top: 410px; width: 860px; height: 620px; overflow: hidden; border-radius: 30px; opacity: 0; will-change: transform, opacity; }
+#mapIn { position: absolute; left: 0; top: 0; width: 860px; height: 620px; will-change: transform; }
+#map, #mtop { position: absolute; left: 0; top: 0; width: 860px; height: 620px; }
+#mpulse { left: 332px; top: 236px; will-change: transform; }
+#rollT, #rollB { left: 40px; top: 0; will-change: transform, opacity; }
+#tas { left: 460px; top: 0; transform-origin: 80px 0; will-change: transform, opacity; }
+#p4hint { top: 800px; }
+#p4hint svg { margin: 10px auto 0; }
+.btn { will-change: transform, opacity; position: absolute; display: block; text-decoration: none; height: 96px; border-radius: 48px; font-weight: 700; font-size: 25px; letter-spacing: .24em; line-height: 94px; text-align: center; opacity: 0; pointer-events: none; }
+#bMap { left: 170px; top: 1170px; width: 740px; background: linear-gradient(#5a1426, #3e0b18); color: #f6e3a6; box-shadow: 0 14px 34px rgba(74,16,32,.25); }
+#bRsvp, #bRsvp2 { top: 1336px; width: 356px; font-size: 27px; letter-spacing: .1em; } #bRsvp { left: 170px; } #bRsvp2 { left: 554px; }
+#rsvpCap { top: 1290px; font-weight: 700; font-size: 20px; letter-spacing: .3em; color: var(--ink2); }
+#bRsvp, #bRsvp2 { border: 2.5px solid #9c6c22; color: var(--ink); background: rgba(255,252,245,.6); }
+#bCal { left: 554px; top: 1170px; width: 356px; border: 2.5px solid #9c6c22; color: var(--ink); background: rgba(255,252,245,.6); }
+.lat { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; direction: ltr; line-height: 1.25 !important; }
+#p1top.lat { top: 150px; font-size: 62px; } #bism.lat { top: 236px; font-size: 44px; } #p4u.lat { top: 1452px; font-size: 42px; }
+#p4u { top: 1468px; font-size: 40px; font-weight: 600; line-height: 2; }
+#p4f { top: 1566px; font-style: italic; font-size: 36px; color: var(--ink); }
+#seal4 { left: 480px; top: 1660px; }
+#p4f.hosts { top: 1568px; font-style: normal; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 40px; padding: 0 120px; white-space: normal; }
+#p4f.hosts b { width: 100%; font-weight: 600; font-size: 40px; color: #8a6a3e; line-height: 1.7; }
+#p4f.hosts span { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 34px; color: var(--ink); }
+.hostseal #seal4 { top: 1770px; }
+#fx { pointer-events: none; z-index: 20; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<div id="p1" class="page">
+  <canvas id="glow" width="540" height="960"></canvas>
+  <div id="gate" class="abs" style="width:1080px;height:1920px">
+    <div id="dl" class="door"><img id="jl" alt=""><svg id="medL" width="300" height="300" viewBox="390 890 300 300"></svg></div>
+    <div id="dr" class="door"><img id="jr" alt=""><svg id="medR" width="300" height="300" viewBox="390 890 300 300"></svg></div>
+  </div>
+  <svg id="frame1" width="1080" height="1920"></svg>
+  <canvas id="deco1" width="1080" height="1920"></canvas>
+  <div id="p1top" class="t ur foil-dk"></div>
+  <div id="p1inv" class="t">You are cordially invited</div>
+  <div id="tap" class="t caps">TAP THE SEAL</div>
+</div>
+
+<div id="p2" class="page">
+  <img id="silk2" class="abs" alt="">
+  <svg id="frame2" width="1080" height="1920"></svg>
+  <canvas id="deco2" width="1080" height="1920"></canvas>
+  <div id="bism" class="t ur foil-dk"></div>
+  <div id="tog" class="t caps">TOGETHER WITH THEIR FAMILIES</div>
+  <div id="n1" class="t name"></div>
+  <div id="amp" class="t foil-dk">&amp;</div>
+  <div id="n2" class="t name"></div>
+  <div id="req" class="t">request the honour of your presence<br>at the celebration of their marriage</div>
+  <svg id="rule" width="1080" height="20" style="top:1078px"></svg>
+  <div id="date" class="t">
+    <div class="side" id="dW" style="left:130px"></div><div class="bar" style="left:430px"></div>
+    <div class="day foil-dk" id="dD"></div><div class="bar" style="left:650px"></div>
+    <div class="side" id="dM" style="left:650px"></div>
+  </div>
+  <canvas id="scr" width="860" height="212"></canvas>
+  <div id="finger"></div>
+  <div id="venue" class="t caps"></div>
+  <div id="city" class="t"></div>
+  <div id="cd"></div>
+  <div id="cdcap" class="t"></div>
+  <div id="h2" class="hint"><svg width="40" height="22"><path d="M4,18 L20,4 L36,18" fill="none" stroke="#b8893a" stroke-width="2"/></svg>SWIPE UP</div>
+</div>
+
+<div id="p3" class="page">
+  <img id="silk3" class="abs" alt="">
+  <div id="p3g" class="abs" style="width:1080px;height:1920px"></div>
+  <div id="p3h" class="t caps">THE CELEBRATIONS</div>
+  <div id="p3t" class="t">Join us for every day</div>
+  <div id="rail"></div>
+  <div id="prev" class="arrow">‹</div><div id="next" class="arrow">›</div>
+  <div id="dots"></div>
+  <div id="h3" class="hint"><svg width="40" height="22"><path d="M4,18 L20,4 L36,18" fill="none" stroke="#b8893a" stroke-width="2"/></svg>VENUE &amp; RSVP</div>
+</div>
+
+<div id="p4" class="page hostseal">
+  <img id="silk4" class="abs" alt="">
+  <div id="p4h" class="t caps">THE VENUE</div>
+  <div id="p4t" class="t"></div>
+  <div id="p4c" class="t"></div>
+  <svg id="rollT" width="1000" height="64"></svg>
+  <div id="mapWin"><div id="mapIn"><svg id="map" width="860" height="620"></svg><svg id="mpulse" width="200" height="200"></svg><svg id="mtop" width="860" height="620"></svg></div></div>
+  <svg id="rollB" width="1000" height="64"></svg>
+  <svg id="tas" width="160" height="240"></svg>
+  <div id="p4hint" class="hint">PULL THE TASSEL<svg width="40" height="22"><path d="M4,4 L20,18 L36,4" fill="none" stroke="#b8893a" stroke-width="2"/></svg></div>
+  <a id="bMap" class="btn" target="_blank" rel="noopener">OPEN IN MAPS</a>
+  <div id="rsvpCap" class="t" style="opacity:0"></div><a id="bRsvp" class="btn" target="_blank" rel="noopener">RSVP</a><a id="bRsvp2" class="btn" target="_blank" rel="noopener">RSVP</a>
+  <a id="bCal" class="btn" target="_blank" rel="noopener">SAVE THE DATE</a>
+  <div id="p4u" class="t ur foil-dk"></div>
+  <div id="p4f" class="t"></div>
+  <svg id="seal4" width="120" height="120"></svg>
+</div>
+
+<canvas id="fx" width="1080" height="1920"></canvas>
+</div>
+
+<script>
+/* =====================================================================
+   SHAADI CARD · EDIT ONLY THIS DATA BLOCK
+   Keep the quotes. weddingDate format: "YYYY-MM-DDTHH:MM" (24-hour).
+   ===================================================================== */
+const DATA = {
+  bride: "Maryam",
+  groom: "Nouman",
+  groomFirst: true,                          // the groom's name comes first on this card
+  greeting: "بسم اللہ الرحمٰن الرحیم",          // over the doors
+  blessing: "وَخَلَقْنَاكُمْ أَزْوَاجًا",              // Surah An-Naba 78:8, top line of the card
+  request: "invite you to the Walima reception of<br>Dr. Nouman Zahid &amp; Dr. Maryam Riaz",
+  countdownLine: "until the Walima",
+  closingLine: "آپ کی تشریف آوری ہمارے لیے باعثِ مسرت ہوگی",
+  weddingDate: "2026-12-25T12:00",
+  weekday: "FRIDAY", day: "25", month: "DECEMBER", year: "2026", time: "at twelve noon",
+  eventsLabel: "THE RECEPTION", eventsTitle: "Join us for the Walima",
+  venue: "White Palace Marquee",
+  city: "MM Road, Fatehpur",
+  mapLink: "https://maps.app.goo.gl/QEF95RmYPeeiF2seA?g_st=iw",
+  rsvpWhatsApp: ["923016099620", "923418629100"],   // WhatsApp numbers for RSVP (country code, no + or spaces)
+  rsvpName: "Mohsin Zahid",
+  hostsTitle: "منتظرین",
+  hosts: ["Dr Aamir Shahzad", "Mr Imtiaz Akhtar", "Mr M Mohsin Zahid", "Mr & Mrs Allah Ditta Zahid (Late)"],
+  families: "",
+  events: [
+    { kind: "walima", name: "Walima", when: "FRIDAY · 25 DECEMBER", place: "White Palace Marquee", label: "RECEPTION", dress: "GATHERING 12 PM · LUNCH 2 PM", colours: [] },
+  ],
+};
+/* ===================== DESIGN BELOW · DO NOT CHANGE ===================== */
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eout = x => 1 - Math.pow(1 - x, 3);
+const eout4 = x => 1 - Math.pow(1 - x, 4);
+const ein3 = x => x * x * x;
+const back = x => { const c = 1.5; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function bounce(x) { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; }
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+const GOLD = [['0', '#7a5218'], ['.28', '#e9cd85'], ['.5', '#b8893a'], ['.74', '#f6e3a6'], ['1', '#8c6020']];
+function goldDefs(svg, id) { const d = el('defs', {}, svg); const g = el('linearGradient', { id, x1: 0, y1: 0, x2: 1, y2: 1 }, d); GOLD.forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, g)); return d; }
+const GOLD_DK = [['0', '#5a360a'], ['.28', '#b8893a'], ['.5', '#7a5218'], ['.74', '#d4ad5c'], ['1', '#5e3a0c']];
+const goldStrDk = id => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${GOLD_DK.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const goldStr = id => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${GOLD.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+// cusped Mughal arch
+function archPath(cx, y0, w, k, lobes, yb, cusp = true) {
+  const R = w + k, apexY = y0 - Math.sqrt(R * R - k * k), aEnd = Math.atan2(apexY - y0, -k) + 2 * Math.PI;
+  const left = []; for (let i = 0; i <= lobes; i++) { const a = lerp(Math.PI, aEnd, i / lobes); left.push([cx + k + R * Math.cos(a), y0 + R * Math.sin(a)]); }
+  const all = left.concat(left.slice(0, -1).reverse().map(([x, y]) => [2 * cx - x, y]));
+  let d = `M${cx - w},${yb} L${all[0][0].toFixed(1)},${all[0][1].toFixed(1)}`;
+  for (let i = 1; i < all.length; i++) { const [x, y] = all[i], [px, py] = all[i - 1];
+    if (cusp) { const r = (Math.hypot(x - px, y - py) * .56).toFixed(1); d += ` A${r},${r} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`; } else d += ` L${x.toFixed(1)},${y.toFixed(1)}`; }
+  return d + ` L${cx + w},${yb}`;
+}
+const svgImg = (img, w, h, inner) => new Promise(res => { img.onload = res; img.onerror = res; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${inner}</svg>`); });
+// fine gold botanical spray (line art): returns svg markup
+function spray(x, y, ang, len, seed, sw = 2, stroke = 'url(#g)') {
+  const R = rng(seed), c = Math.cos(ang), s = Math.sin(ang), bend = (R() - .5) * .9;
+  const P = u => { const bx = u * len, by = Math.sin(u * Math.PI) * len * .18 * (bend > 0 ? 1 : -1) + bend * u * u * len * .3; return [x + bx * c - by * s, y + bx * s + by * c]; };
+  let d = ''; for (let i = 0; i <= 24; i++) { const [px, py] = P(i / 24); d += (i ? 'L' : 'M') + px.toFixed(1) + ',' + py.toFixed(1); }
+  let out = `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>`;
+  const n = 6 + Math.floor(R() * 3);
+  for (let i = 1; i <= n; i++) {
+    const u = i / (n + 1), [px, py] = P(u), [qx, qy] = P(u + .01), ta = Math.atan2(qy - py, qx - px), side = i % 2 ? 1 : -1, L = len * .13 * (1.1 - u * .5);
+    const la = ta + side * .75, ex = px + Math.cos(la) * L, ey = py + Math.sin(la) * L, nx = -Math.sin(la) * L * .28, ny = Math.cos(la) * L * .28, mx = (px + ex) / 2, my = (py + ey) / 2;
+    out += `<path d="M${px.toFixed(1)},${py.toFixed(1)} Q${(mx + nx).toFixed(1)},${(my + ny).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} Q${(mx - nx).toFixed(1)},${(my - ny).toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)}Z M${px.toFixed(1)},${py.toFixed(1)} L${((px + ex) / 2 + (ex - px) * .3).toFixed(1)},${((py + ey) / 2 + (ey - py) * .3).toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="${sw * .8}"/>`;
+  }
+  const [fx, fy] = P(1);
+  for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283; out += `<ellipse cx="${(fx + Math.cos(a) * 9).toFixed(1)}" cy="${(fy + Math.sin(a) * 9).toFixed(1)}" rx="8" ry="4.5" transform="rotate(${(a * 57.3).toFixed(0)} ${(fx + Math.cos(a) * 9).toFixed(1)} ${(fy + Math.sin(a) * 9).toFixed(1)})" fill="none" stroke="${stroke}" stroke-width="${sw * .8}"/>`; }
+  return out + `<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="3.5" fill="${stroke}"/>`;
+}
+// line-art rosette (marigold / mandala flower)
+function rosette(cx, cy, r, stroke = 'url(#g)', sw = 1.8) {
+  let o = '';
+  [[1, 16], [.72, 12], [.46, 8]].forEach(([f, n], ri) => { for (let i = 0; i < n; i++) { const a = (i + ri * .5) / n * 360; o += `<path d="M0,${-r * f * .35} C${r * f * .16},${-r * f * .55} ${r * f * .12},${-r * f * .9} 0,${-r * f} C${-r * f * .12},${-r * f * .9} ${-r * f * .16},${-r * f * .55} 0,${-r * f * .35}Z" transform="translate(${cx},${cy}) rotate(${a.toFixed(1)})" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`; } });
+  return o + `<circle cx="${cx}" cy="${cy}" r="${r * .18}" fill="${stroke}"/>`;
+}
+const hexA = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
+// foil glints: a 4-point star with a warm halo
+const STAR = (() => { const R = 32, c = document.createElement('canvas'); c.width = c.height = 2 * Math.ceil(R * 1.4) + 2; const g = c.getContext('2d'), m = c.width / 2;
+  const gr = g.createRadialGradient(m, m, 0, m, m, R * 1.4); gr.addColorStop(0, 'rgba(255,232,170,.6)'); gr.addColorStop(1, 'rgba(214,172,85,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(m, m, R * 1.4, 0, 6.283); g.fill();
+  g.fillStyle = '#fffdf4'; g.beginPath(); g.moveTo(m, m - R); g.quadraticCurveTo(m, m, m + R * .7, m); g.quadraticCurveTo(m, m, m, m + R); g.quadraticCurveTo(m, m, m - R * .7, m); g.quadraticCurveTo(m, m, m, m - R); g.fill();
+  return c; })();
+function star(g, x, y, r, a) {
+  if (r <= .5 || a <= 0) return;
+  const s = STAR.width * r / 32, ga = g.globalAlpha; g.globalAlpha = ga * Math.min(1, a); g.drawImage(STAR, x - s / 2, y - s / 2, s, s); g.globalAlpha = ga;
+}
+function twinkle(g, pts, t, a = 1) { for (const p of pts) { const c = (t * p.sp + p.ph) % 1; if (c < .2) star(g, p.x, p.y, p.r * Math.sin(c / .2 * Math.PI), a); } }
+function samplePath(svg, d, n, seed) {
+  const p = el('path', { d, fill: 'none' }, svg), L = p.getTotalLength(), R = rng(seed), out = [];
+  for (let i = 0; i < n; i++) { const q = p.getPointAtLength(R() * L); out.push({ x: q.x, y: q.y, sp: .16 + R() * .22, ph: R(), r: 14 + R() * 14 }); }
+  p.remove(); return out;
+}
+let TW1 = [], TW2 = [];
+// draw a picture once into a canvas that takes its place (phones then never re-render the SVG filters)
+function bake(img, w, h, keep) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+  if (img.isConnected) { c.id = img.id; c.className = img.className; c.style.cssText = img.style.cssText; if (!keep) img.replaceWith(c); } return c; }
+function darkCopy(src, k) { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d');
+  g.drawImage(src, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(0,0,0,${k})`; g.fillRect(0, 0, c.width, c.height); return c; }
+
+// ================= PAGE 1 · JAALI GATE =================
+const CX = 540, Y0 = 860, AW = 380, AK = 120, YB = 1640;
+const OPEN = archPath(CX, Y0, AW, AK, 7, YB) + 'Z';
+function jaaliHoles(side) {
+  const c = 64, R1 = c * .40, r1 = R1 * .765, R2 = c * .24, r2 = c * .085; let d = '';
+  const star = (x, y, R, r, n, rot) => { let s = ''; for (let k = 0; k < 2 * n; k++) { const a = rot + k * Math.PI / n, rr = k % 2 ? r : R; s += (k ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ',' + (y + Math.sin(a) * rr).toFixed(1); } return s + 'Z'; };
+  for (let j = -1; j < 22; j++) for (let i = -7; i < 7; i++) {
+    const x = CX + (i + .5) * c, y = 1040 + (j - 9) * c;
+    if (side < 0 ? x > CX : x < CX) continue;
+    d += star(x, y, R1, r1, 8, 0) + star(x + c / 2, y + c / 2, R2, r2, 4, 0);
+  }
+  return d;
+}
+async function buildGate() {
+  // panels: carved ivory marble with warm light behind the holes
+  const inner = archPath(CX, Y0 + 10, AW - 30, AK - 8, 7, YB - 26) + 'Z';
+  for (const side of [-1, 1]) {
+    const x0 = side < 0 ? 0 : CX, x1 = side < 0 ? CX : 1080;
+    const stileX = side < 0 ? CX - 22 : CX, svg = `
+<defs>${goldStr('g')}
+ <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf6ee"/><stop offset=".5" stop-color="#f1e7d7"/><stop offset="1" stop-color="#f7f0e4"/></linearGradient>
+ <filter id="v" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".004 .022" numOctaves="4" seed="${side < 0 ? 3 : 8}"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 -2.2 1.25"/></filter>
+ <filter id="carve" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/>
+  <feDiffuseLighting in="b" surfaceScale="3.2" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+  <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="lit"/>
+  <feSpecularLighting in="b" surfaceScale="3.2" specularConstant=".5" specularExponent="20" lighting-color="#fff6e2" result="s"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
+  <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="lit" in2="s2" operator="arithmetic" k2="1" k3="1" result="o"/><feComposite in="o" in2="SourceAlpha" operator="in"/></filter>
+ <filter id="sh" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.5"/><feOffset dx="5" dy="7"/></filter>
+ <clipPath id="half"><path d="${OPEN}"/></clipPath>
+ <clipPath id="holeArea"><path d="${inner}"/></clipPath>
+ <mask id="h" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect width="1080" height="1920" fill="#fff"/>
+  <g clip-path="url(#holeArea)"><g clip-path="url(#strip)"><path d="${jaaliHoles(side)}" fill="#000"/></g></g></mask>
+ <clipPath id="strip"><rect x="${side < 0 ? 0 : CX + 22}" y="0" width="${CX - 22}" height="1920"/></clipPath>
+</defs>
+<g clip-path="url(#half)"><g clip-path="url(#side)">
+ <g filter="url(#sh)" opacity=".55"><rect width="1080" height="1920" fill="#3a2414" mask="url(#h)"/></g>
+ <g filter="url(#carve)"><g mask="url(#h)"><rect width="1080" height="1920" fill="url(#m)"/><rect width="1080" height="1920" filter="url(#v)" opacity=".5"/></g></g>
+ <path d="${inner}" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+ <rect x="${stileX}" y="300" width="22" height="1400" fill="url(#m)" filter="url(#carve)"/>
+ <rect x="${side < 0 ? CX - 4 : CX}" y="300" width="4" height="1400" fill="url(#g)"/>
+</g></g>
+<clipPath id="side"><rect x="${x0}" y="0" width="${x1 - x0}" height="1920"/></clipPath>`;
+    await svgImg($(side < 0 ? 'jl' : 'jr'), 1080, 1920, svg);
+    const jc = bake($(side < 0 ? 'jl' : 'jr'), 1080, 1920), dk = darkCopy(jc, .45); dk.className = 'dk'; jc.after(dk);
+  }
+  // surround: marble frame, inlay, spandrel sprays
+  const f = $('frame1'); f.innerHTML = `<defs>${goldStrDk('g1')}
+   <linearGradient id="fm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ebde"/><stop offset="1" stop-color="#e3d5bf"/></linearGradient>
+   <filter id="fsh" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10"/></filter>
+   <mask id="fo"><rect width="1080" height="1920" fill="#fff"/><path d="${OPEN}" fill="#000"/></mask></defs>
+   <g mask="url(#fo)">
+    <path d="${archPath(CX, Y0, AW + 86, AK + 26, 7, YB + 60)}Z" fill="#cdb998" opacity=".35" filter="url(#fsh)"/>
+    <path d="${archPath(CX, Y0, AW + 70, AK + 22, 7, YB)}Z" fill="url(#fm)"/>
+    <path d="${OPEN}" fill="none" stroke="#5a3a1a" stroke-width="16" opacity=".22" filter="url(#fsh)"/>
+   </g>
+   <path d="${archPath(CX, Y0, AW, AK, 7, YB)}" fill="none" stroke="url(#g1)" stroke-width="5"/>
+   <path d="${archPath(CX, Y0, AW + 36, AK + 12, 40, YB, false)}" fill="none" stroke="url(#g1)" stroke-width="2.6"/>
+   <path d="${archPath(CX, Y0, AW + 46, AK + 15, 40, YB, false)}" fill="none" stroke="url(#g1)" stroke-width="4.6" stroke-dasharray="0 13" stroke-linecap="round"/>
+   <path d="${archPath(CX, Y0, AW + 70, AK + 22, 40, YB, false)}" fill="none" stroke="url(#g1)" stroke-width="3.2"/>
+   <rect x="60" y="${YB}" width="960" height="3" fill="url(#g1)"/><rect x="60" y="${YB + 14}" width="960" height="1.2" fill="url(#g1)"/>
+   ${spray(150, 520, -1.25, 230, 3, 2.8, 'url(#g1)')}${spray(930, 520, -1.89, 230, 5, 2.8, 'url(#g1)')}${spray(110, 1560, -1.42, 300, 7, 2.8, 'url(#g1)')}${spray(970, 1560, -1.72, 300, 9, 2.8, 'url(#g1)')}`;
+  // seal (medallion) halves
+  for (const [id, sx] of [['medL', 0], ['medR', CX]]) {
+    const m = $(id); m.innerHTML = `<defs>${goldStr('mg' + id)}
+     <radialGradient id="mf${id}" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fbedc0"/><stop offset=".45" stop-color="#d6ac55"/><stop offset="1" stop-color="#8c6020"/></radialGradient>
+     <clipPath id="mc${id}"><rect x="${sx}" y="0" width="540" height="1920"/></clipPath>
+     <filter id="ms${id}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#3a2010" flood-opacity=".4"/></filter></defs>
+     <g clip-path="url(#mc${id})" filter="url(#ms${id})">
+      <circle cx="${CX}" cy="1040" r="104" fill="url(#mg${id})"/><circle cx="${CX}" cy="1040" r="92" fill="url(#mf${id})"/>
+      <circle cx="${CX}" cy="1040" r="80" fill="none" stroke="#8c6020" stroke-width="1.5" stroke-dasharray="0 7" stroke-linecap="round"/>
+      <text x="${CX}" y="1064" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="600" font-size="70" fill="#5a3a12" opacity=".85">${(DATA.groomFirst ? DATA.groom : DATA.bride)[0]}<tspan font-size="44" dx="6" dy="-6">&amp;</tspan><tspan dx="6" dy="6">${(DATA.groomFirst ? DATA.bride : DATA.groom)[0]}</tspan></text>
+     </g>`;
+  }
+}
+async function bakeFrame1() {
+  const f = $('frame1'), bg = `<defs><radialGradient id="pbg" gradientUnits="userSpaceOnUse" cx="540" cy="864" r="864" gradientTransform="translate(540 864) scale(1 ${1056 / 864}) translate(-540 -864)">
+   <stop offset="0" stop-color="#f6eee2"/><stop offset=".6" stop-color="#ecdfcc"/><stop offset="1" stop-color="#dccab0"/></radialGradient>
+   <mask id="pbgm" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect width="1080" height="1920" fill="#fff"/><path d="${OPEN}" fill="#000"/></mask></defs>
+   <rect width="1080" height="1920" fill="url(#pbg)" mask="url(#pbgm)"/>`;
+  const img = new Image(); await svgImg(img, 1080, 1920, bg + f.innerHTML);
+  const c = bake(img, 1080, 1920); c.id = 'frame1'; f.replaceWith(c);
+}
+// warm light behind the jaali
+const GL = $('glow').getContext('2d'), OPEN_P = new Path2D(OPEN);
+const RG = rng(9);
+const motes = Array.from({ length: 46 }, () => ({ x: CX + (RG() - .5) * 700, y: 500 + RG() * 1100, s: .6 + RG() * 1.8, v: 6 + RG() * 14, ph: RG() * 6 }));
+function drawGlow(t, open, ch = 0) {
+  const g = GL; g.setTransform(.5, 0, 0, .5, 0, 0); g.clearRect(0, 0, 1080, 1920);
+  g.save(); g.clip(OPEN_P);
+  const fl = 1 + .04 * Math.sin(t * 2.3) + .02 * Math.sin(t * 5.1);
+  const gr = g.createRadialGradient(CX, 1030, 20, CX, 1030, 760 * fl);
+  gr.addColorStop(0, '#fffaf0'); gr.addColorStop(.25, `rgba(255,${226 + 20 * open},${160 + 70 * open},1)`); gr.addColorStop(.7, '#f0b468'); gr.addColorStop(1, '#c98a46');
+  g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+  // soft rays
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * .2 + Math.sin(t * .3 + i) * .03; g.fillStyle = `rgba(255,240,210,${.05 + .03 * Math.sin(t + i * 1.7)})`; g.beginPath(); g.moveTo(CX, 1030); g.lineTo(CX + Math.cos(a - .05) * 1400, 1030 + Math.sin(a - .05) * 1400); g.lineTo(CX + Math.cos(a + .05) * 1400, 1030 + Math.sin(a + .05) * 1400); g.fill(); }
+  for (const m of motes) { const y = ((m.y - m.v * t) % 1200 + 1200) % 1200 + 450; g.fillStyle = `rgba(255,250,235,${.35 + .35 * Math.sin(t * 2 + m.ph)})`; g.beginPath(); g.arc(m.x + Math.sin(t * .5 + m.ph) * 12, y, m.s, 0, 6.283); g.fill(); }
+  if (ch > 0) { const c = g.createRadialGradient(CX, 1040, 0, CX, 1040, 520); c.addColorStop(0, `rgba(255,255,245,${ch})`); c.addColorStop(.5, `rgba(255,236,190,${.6 * ch})`); c.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = c; g.fillRect(0, 0, 1080, 1920); }
+  g.restore(); g.globalCompositeOperation = 'source-over';
+}
+
+// ================= PAGE 1 DECOR · marigold toran, brass diyas, light, seal ring =================
+const D1 = $('deco1').getContext('2d');
+function leaf(g, x, y, ang, L) {
+  g.save(); g.translate(x, y); g.rotate(ang);
+  const gr = g.createLinearGradient(-L * .25, 0, L * .25, 0); gr.addColorStop(0, '#2b4f22'); gr.addColorStop(.5, '#5f8c3c'); gr.addColorStop(1, '#264a1f');
+  g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(L * .34, L * .45, 0, L); g.quadraticCurveTo(-L * .34, L * .45, 0, 0); g.fill();
+  g.strokeStyle = 'rgba(225,240,190,.4)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 3); g.lineTo(0, L * .88); g.stroke(); g.restore();
+}
+// dense genda ladis, drawn once into their own canvases, then swayed
+let LADI = null, SWAG = null;
+function buildToran() {
+  const R = rng(404), fl = (g, kind, x, y, z) => { g.save(); g.translate(x, y); g.rotate(R() * 6.28); g.drawImage(FS[kind][0], -z / 2, -z / 2, z, z); g.restore(); };
+  LADI = [20, 60, 100, 140].flatMap((x, i) => [[x, 620 - i * 105, i], [1080 - x, 620 - i * 105, i]]).map(([x, L, i], j) => {
+    const c = document.createElement('canvas'); c.width = 70; c.height = L + 70; const g = c.getContext('2d');
+    g.strokeStyle = 'rgba(120,80,24,.8)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(35, 0); g.lineTo(35, L); g.stroke();
+    const n = Math.floor(L / 21);
+    for (let k = 0; k < n; k++) fl(g, i === 1 ? (k % 2 ? 'motia' : 'pink') : (k % 5 === 4 ? 'yellow' : 'marigold'), 35 + (R() - .5) * 4, 14 + k * 21, 40 + R() * 6);
+    fl(g, 'rose', 35, 14 + n * 21 + 6, 50); return { c, x, ph: j * 1.3 };
+  });
+  SWAG = document.createElement('canvas'); SWAG.width = 1080; SWAG.height = 170; const g = SWAG.getContext('2d');
+  for (let s = 0; s < 3; s++) for (let i = 0; i <= 26; i++) {
+    const u = i / 26, x = s * 360 + u * 360, y = 10 + 74 * Math.sin(Math.PI * u);
+    if (i % 6 === 3) leaf(g, x, y - 6, (R() - .5) * 1.4, 44);
+    fl(g, i % 7 === 3 ? 'yellow' : 'marigold', x, y, 44 + R() * 8);
+  }
+  for (const x of [0, 360, 720, 1080]) for (let k = 0; k < 3; k++) fl(g, k === 2 ? 'rose' : 'marigold', x, 22 + k * 24, 46);
+}
+function drawToran(g, t) {
+  if (!LADI) buildToran();
+  for (const s of LADI) { g.save(); g.translate(s.x, 0); g.rotate(.025 * Math.sin(t * 1.1 + s.ph)); g.drawImage(s.c, -35, 0); g.restore(); }
+  g.drawImage(SWAG, 0, 2 * Math.sin(t * 1.3));
+}
+function drawDiya(g, x, y, t, ph, flip) {
+  const fl = 1 + .09 * Math.sin(t * 13 + ph) + .05 * Math.sin(t * 29 + ph * 2);
+  g.save(); if (flip) { g.translate(2 * x, 0); g.scale(-1, 1); } g.translate(x, y); g.scale(1.35, 1.35); g.translate(-x, -y);
+  const wx = x + 56, wy = y - 26;
+  const h = g.createRadialGradient(wx, wy - 26, 4, wx, wy - 26, 190 * fl); h.addColorStop(0, 'rgba(255,196,96,.42)'); h.addColorStop(.45, 'rgba(255,160,60,.13)'); h.addColorStop(1, 'rgba(255,140,40,0)');
+  g.fillStyle = h; g.fillRect(wx - 200, wy - 220, 400, 400);
+  g.fillStyle = 'rgba(60,30,10,.22)'; g.beginPath(); g.ellipse(x + 4, y + 20, 62, 9, 0, 0, 7); g.fill();
+  const br = g.createLinearGradient(x - 56, 0, x + 60, 0); br.addColorStop(0, '#6a3f10'); br.addColorStop(.35, '#d9a94e'); br.addColorStop(.55, '#f6dc98'); br.addColorStop(1, '#7a4a14');
+  g.fillStyle = br;
+  g.beginPath(); g.moveTo(x - 22, y + 6); g.lineTo(x - 28, y + 20); g.lineTo(x + 28, y + 20); g.lineTo(x + 22, y + 6); g.fill();
+  g.beginPath(); g.moveTo(x - 52, y - 16); g.bezierCurveTo(x - 46, y + 18, x + 30, y + 20, x + 46, y - 12); g.lineTo(x + 66, y - 27); g.lineTo(x + 40, y - 21); g.closePath(); g.fill();
+  g.fillStyle = '#4a2a0c'; g.beginPath(); g.ellipse(x - 4, y - 16, 48, 9, 0, 0, 7); g.fill();
+  g.fillStyle = 'rgba(255,214,140,.55)'; g.beginPath(); g.ellipse(x - 10, y - 17, 28, 3.5, 0, 0, 7); g.fill();
+  g.strokeStyle = '#f6dc98'; g.lineWidth = 2; g.beginPath(); g.ellipse(x - 4, y - 16, 48, 9, 0, Math.PI, 2 * Math.PI); g.stroke();
+  const H = 50 * fl; g.translate(wx, wy); g.rotate(.07 * Math.sin(t * 3 + ph));
+  const fg = g.createRadialGradient(0, -H * .22, 1, 0, -H * .35, H * .72); fg.addColorStop(0, '#fffbe8'); fg.addColorStop(.33, '#ffe08a'); fg.addColorStop(.7, 'rgba(255,140,30,.9)'); fg.addColorStop(1, 'rgba(255,90,0,0)');
+  g.fillStyle = fg; g.beginPath(); g.moveTo(0, 3); g.bezierCurveTo(15, -H * .2, 9, -H * .62, 0, -H); g.bezierCurveTo(-9, -H * .62, -15, -H * .2, 0, 3); g.fill();
+  g.restore();
+}
+let RAYG = null;
+function drawDeco1(t, O, ch, open) {
+  if (!RAYG) { RAYG = D1.createRadialGradient(CX, 1040, 80, CX, 1040, 1150); RAYG.addColorStop(0, 'rgba(255,214,140,1)'); RAYG.addColorStop(1, 'rgba(255,214,140,0)'); }
+  const g = D1; g.clearRect(0, 0, 1080, 1920);
+  drawToran(g, t);
+  if (ch > 0) { // warm light pouring out of the jaali
+    const fade = 1 - prog(O, 1.3, 2.0); g.save();
+    for (let i = 0; i < 18; i++) {
+      const a = i / 18 * 6.283 + t * .12, w = .045 + .025 * Math.sin(i * 2.1), al = .1 * ch * fade * (.6 + .4 * Math.sin(t * 3 + i));
+      g.globalAlpha = al; g.fillStyle = RAYG;
+      g.beginPath(); g.moveTo(CX, 1040); g.lineTo(CX + Math.cos(a - w) * 1150, 1040 + Math.sin(a - w) * 1150); g.lineTo(CX + Math.cos(a + w) * 1150, 1040 + Math.sin(a + w) * 1150); g.fill();
+    }
+    g.restore(); g.globalAlpha = 1;
+  }
+  if (O < 0) { const c = (t * .75) % 1; g.strokeStyle = `rgba(184,137,58,${.8 * (1 - c)})`; g.lineWidth = 3.5; g.beginPath(); g.arc(CX, 1040, 110 + 80 * c, 0, 6.283); g.stroke(); }
+  else if (O < .8) { g.save(); g.globalAlpha = 1 - prog(O, .65, .8); g.lineCap = 'round'; const A0 = -Math.PI / 2, A1 = A0 + 6.283 * ch; for (const [w, c] of [[40, 'rgba(255,210,110,.14)'], [26, 'rgba(255,210,110,.26)'], [16, 'rgba(255,220,130,.45)'], [9, '#f3d684']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(CX, 1040, 120, A0, A1); g.stroke(); } g.restore(); }
+  drawDiya(g, 236, 1624, t, 0, false); drawDiya(g, 844, 1624, t, 2.1, true);
+  twinkle(g, TW1, t, 1 - open);
+}
+
+// ================= SILK PAPER (pages 2-4) =================
+async function buildSilk() {
+  const s = `<defs><filter id="n" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9 .018" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .3  0 0 0 .09 0"/></filter>
+   <filter id="n2" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .07 0"/></filter></defs>
+   <rect width="1080" height="1920" filter="url(#n)"/><rect width="1080" height="1920" filter="url(#n2)"/>`;
+  await svgImg($('silk2'), 1080, 1920, s); const c2 = bake($('silk2'), 1080, 1920, true);
+  for (const id of ['silk3', 'silk4']) { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; c.getContext('2d').drawImage(c2, 0, 0); c.id = id; c.className = 'abs'; $(id).replaceWith(c); }
+  $('silk2').replaceWith(c2);
+}
+
+// ================= PAGE 2 · CARD =================
+const F2 = { cx: 540, y0: 640, w: 440, k: 130, yb: 1820 };
+let frame2Paths = [];
+function buildCard() {
+  const f = $('frame2');
+  f.innerHTML = `<defs>${goldStrDk('g2')}</defs>
+   <path class="dr" d="${archPath(F2.cx, F2.y0, F2.w, F2.k, 7, F2.yb)}" fill="none" stroke="url(#g2)" stroke-width="5.2"/>
+   <path class="dr" d="${archPath(F2.cx, F2.y0, F2.w + 18, F2.k + 6, 40, F2.yb, false)}" fill="none" stroke="url(#g2)" stroke-width="2.4"/>
+   <path class="dr" d="${archPath(F2.cx, F2.y0, F2.w + 30, F2.k + 9, 40, F2.yb, false)}" fill="none" stroke="url(#g2)" stroke-width="4.8" stroke-dasharray="0 12" stroke-linecap="round"/>
+   <g class="sp">${spray(70, 400, -1.1, 240, 11, 2.8, 'url(#g2)')}${spray(1010, 400, -2.04, 240, 13, 2.8, 'url(#g2)')}${spray(60, 1840, -1.35, 330, 15, 2.8, 'url(#g2)')}${spray(1020, 1840, -1.79, 330, 17, 2.8, 'url(#g2)')}${spray(80, 1100, -.9, 160, 19, 2.8, 'url(#g2)')}${spray(1000, 1100, -2.24, 160, 21, 2.8, 'url(#g2)')}</g>
+   <g class="fin"><path d="M540,74 C552,96 552,112 540,124 C528,112 528,96 540,74Z" fill="url(#g2)"/><circle cx="540" cy="136" r="5" fill="url(#g2)"/></g>`;
+  frame2Paths = [...f.querySelectorAll('path')];
+  frame2Paths.forEach(p => { const L = p.getTotalLength(); p.dataset.len = L; if (p.getAttribute('stroke-dasharray')) return; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+  const r = $('rule'); r.innerHTML = `<defs>${goldStrDk('g3')}</defs><path d="M330,10 L520,10 M560,10 L750,10" stroke="url(#g3)" stroke-width="2.6"/><path d="M540,1 L549,10 L540,19 L531,10Z" fill="url(#g3)"/>`;
+  const cd = $('cd'); const xs = [180, 360, 540, 720];
+  ['DAYS', 'HOURS', 'MINS', 'SECS'].forEach((l, i) => { cd.insertAdjacentHTML('beforeend', `<div class="u" style="left:${xs[i] - 85 + 90}px"><div class="n" id="cd${i}">00</div><div class="l">${l}</div></div>`); if (i) cd.insertAdjacentHTML('beforeend', `<div class="sep" style="left:${xs[i] - 6}px"></div>`); });
+}
+
+// ================= PAGE 2 · SCRATCH THE GOLD TO REVEAL THE DATE =================
+const SC = { x: 110, y: 1084, w: 860, h: 212 };
+const scr = { on: false, done: false, doneT: -99, last: null, n: 0, total: 1, touched: false };
+const SX = $('scr').getContext('2d', { willReadFrequently: true });
+const D2 = $('deco2').getContext('2d');
+async function buildScratch() {
+  const img = new Image(), r = SC.h / 2 - 4, dot = (x, y) => `<circle cx="${x}" cy="${y}" r="2" fill="#6e4812" opacity=".28"/>`;
+  await svgImg(img, SC.w, SC.h, `<defs>
+   <linearGradient id="gf" x1="0" y1="0" x2="1" y2=".55"><stop offset="0" stop-color="#8a5e1c"/><stop offset=".22" stop-color="#e3c172"/><stop offset=".4" stop-color="#b98a3c"/><stop offset=".58" stop-color="#f7e5ab"/><stop offset=".78" stop-color="#c39543"/><stop offset="1" stop-color="#7c5317"/></linearGradient>
+   <pattern id="pt" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M23,9 Q28,23 23,37 Q18,23 23,9Z M9,23 Q23,28 37,23 Q23,18 9,23Z" fill="#6e4812" opacity=".2"/><circle cx="23" cy="23" r="2.6" fill="#fff4cc" opacity=".6"/>${dot(0, 0)}${dot(46, 0)}${dot(0, 46)}${dot(46, 46)}</pattern>
+   <filter id="br" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".004 .9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .8  0 0 0 .22 0"/></filter>
+   <linearGradient id="hl" x1="0" y1="0" x2="1" y2="0"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   <clipPath id="pc"><rect x="4" y="4" width="${SC.w - 8}" height="${SC.h - 8}" rx="${r}"/></clipPath></defs>
+   <g clip-path="url(#pc)"><rect width="${SC.w}" height="${SC.h}" fill="url(#gf)"/><rect width="${SC.w}" height="${SC.h}" fill="url(#pt)"/><rect width="${SC.w}" height="${SC.h}" filter="url(#br)"/><rect x="100" width="${SC.w}" height="${SC.h}" fill="url(#hl)" transform="skewX(-25)"/></g>
+   <rect x="4" y="4" width="${SC.w - 8}" height="${SC.h - 8}" rx="${r}" fill="none" stroke="#6e4812" stroke-width="3"/>
+   <rect x="18" y="18" width="${SC.w - 36}" height="${SC.h - 36}" rx="${r - 14}" fill="none" stroke="#fff3c8" stroke-opacity=".8" stroke-width="2.6" stroke-dasharray="0 10" stroke-linecap="round"/>`);
+  SX.drawImage(img, 0, 0);
+  const word = (s, y, size, sp) => { // debossed letters
+    SX.font = `700 ${size}px "Cormorant Garamond", Georgia, serif`; const ws = [...s].map(c => SX.measureText(c).width);
+    let x = SC.w / 2 - (ws.reduce((a, b) => a + b, 0) + sp * (s.length - 1)) / 2;
+    [...s].forEach((c, i) => { SX.fillStyle = 'rgba(255,246,214,.75)'; SX.fillText(c, x, y + 2); SX.fillStyle = 'rgba(88,52,10,.8)'; SX.fillText(c, x, y); x += ws[i] + sp; });
+  };
+  word('SCRATCH TO REVEAL', 100, 36, 9); word('THE DATE', 148, 26, 12);
+  scr.total = goldCount();
+}
+function goldCount() { const d = SX.getImageData(0, 0, SC.w, SC.h).data; let n = 0; for (let i = 3; i < d.length; i += 28) if (d[i] > 128) n++; return n; }
+function checkScr() { if (!scr.done && goldCount() < scr.total * .5) { scr.done = true; scr.doneT = now(); sparkle(150, 930, 1100, 1270, 30); if (navigator.vibrate) navigator.vibrate(25); } }
+function scratchAt(x, y) {
+  if (!scr.on || scr.done) return; scr.touched = true;
+  const lx = x - SC.x, ly = y - SC.y, p = scr.last || [lx - .1, ly];
+  SX.save(); SX.globalCompositeOperation = 'destination-out'; SX.lineCap = SX.lineJoin = 'round'; SX.lineWidth = 80;
+  SX.beginPath(); SX.moveTo(p[0], p[1]); SX.lineTo(lx, ly); SX.stroke(); SX.restore();
+  scr.last = [lx, ly]; flakes(x, y, 2);
+  if (++scr.n % 5 === 0) checkScr();
+}
+
+// ================= PAGE 3 · FUNCTIONS =================
+const KIND = {
+  mehndi: { bg: ['#24553f', '#123326'], ink: 'foil', sub: '#f3e3bb', orn: 'marigold' },
+  baraat: { bg: ['#6e1628', '#3a0914'], ink: 'foil', sub: '#f3dcb0', orn: 'sehra' },
+  walima: { bg: ['#fbf1ec', '#efd8cf'], ink: '#4a1020', sub: '#7a5a3a', orn: 'roses' },
+  nikah:  { bg: ['#fbf7ee', '#eadfc8'], ink: '#1f4d3a', sub: '#6b5a3a', orn: 'roses' },
+  dholki: { bg: ['#f7d6dc', '#e9aebb'], ink: '#5a0f2a', sub: '#6a1636', orn: 'marigold' },
+};
+const EV = DATA.events.map(e => ({ ...e, ...(KIND[e.kind] || KIND.walima) }));
+const PW = 600, PH = 1040, PSHAPE = archPath(300, 360, 300, 40, 6, PH) + 'Z', PIN = archPath(300, 372, 274, 34, 6, PH - 26) + 'Z';
+const evEls = [];
+async function buildEvents() {
+  for (let i = 0; i < EV.length; i++) {
+    const e = EV[i], d = document.createElement('div'); d.className = 'ev';
+    const img = new Image();
+    let orn = '';
+    if (e.orn === 'marigold') { orn = rosette(300, 250, 92) + rosette(170, 300, 46) + rosette(430, 300, 46); for (let k = 0; k < 9; k++) { const x = 120 + k * 45, L = 40 + Math.sin(k / 8 * Math.PI) * 70; orn += `<path d="M${x},70 L${x},${70 + L}" stroke="url(#g)" stroke-width="1.4"/>`; for (let b = 1; b <= 4; b++) orn += `<circle cx="${x}" cy="${70 + L * b / 4}" r="${b === 4 ? 6 : 3.2}" fill="url(#g)"/>`; } }
+    if (e.orn === 'sehra') { for (let k = 0; k < 17; k++) { const x = 140 + k * 20, L = 120 + (1 - Math.abs(k - 8) / 8) * 200; orn += `<path d="M${x},60 L${x},${60 + L}" stroke="url(#g)" stroke-width="1.2" opacity=".9"/>`; for (let b = 1; b <= 6; b++) orn += `<circle cx="${x}" cy="${60 + L * b / 6}" r="${b === 6 ? 6.5 : 3}" fill="url(#g)"/>`; } orn += `<path d="M120,60 Q300,110 480,60" fill="none" stroke="url(#g)" stroke-width="3"/>`; }
+    if (e.orn === 'roses') { orn = spray(300, 330, -2.2, 190, 31 + i, 2.6) + spray(300, 330, -.94, 190, 37 + i, 2.6) + rosette(300, 300, 48, 'url(#g)', 2.4); }
+    const dark = e.ink === 'foil';
+    await svgImg(img, PW, PH, `<defs>${dark ? goldStr('g') : goldStrDk('g')}<linearGradient id="b" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${e.bg[0]}"/><stop offset="1" stop-color="${e.bg[1]}"/></linearGradient>
+      <filter id="n" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".85 .02" numOctaves="2" seed="${4 + i}"/><feColorMatrix values="0 0 0 0 ${dark ? 1 : .5}  0 0 0 0 ${dark ? .9 : .4}  0 0 0 0 ${dark ? .7 : .3}  0 0 0 ${dark ? .07 : .06} 0"/></filter>
+      <radialGradient id="sh" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity="${dark ? .14 : .4}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <clipPath id="c"><path d="${PSHAPE}"/></clipPath></defs>
+      <g clip-path="url(#c)"><rect width="${PW}" height="${PH}" fill="url(#b)"/><rect width="${PW}" height="${PH}" filter="url(#n)"/><rect width="${PW}" height="${PH}" fill="url(#sh)"/>${orn}
+      <path d="M200,700 L285,700 M315,700 L400,700" stroke="url(#g)" stroke-width="1.4"/><path d="M300,692 L308,700 L300,708 L292,700Z" fill="url(#g)"/></g>
+      <path d="${PIN}" fill="none" stroke="url(#g)" stroke-width="3.6"/><path d="${archPath(300, 380, 264, 31, 40, PH - 36, false)}" fill="none" stroke="url(#g)" stroke-width="1.8"/>`);
+    { const cv = document.createElement('canvas'); cv.width = PW + 160; cv.height = PH + 360; cv.className = 'bgc'; const g = cv.getContext('2d'), shape = new Path2D(PSHAPE);
+      g.save(); g.translate(80 - 10000, 80); g.shadowColor = 'rgba(60,20,20,.28)'; g.shadowBlur = 40; g.shadowOffsetX = 10000; g.shadowOffsetY = 26; g.fillStyle = '#000'; g.fill(shape); g.restore();
+      g.drawImage(img, 80, 80, PW, PH);
+      const RH = Math.round(PH * .22), rc = document.createElement('canvas'); rc.width = PW; rc.height = RH; const r = rc.getContext('2d');
+      r.setTransform(1, 0, 0, -1, 0, PH); r.drawImage(img, 0, 0, PW, PH); r.setTransform(1, 0, 0, 1, 0, 0);
+      r.globalCompositeOperation = 'destination-in'; const lg = r.createLinearGradient(0, 0, 0, RH); lg.addColorStop(0, 'rgba(0,0,0,.32)'); lg.addColorStop(1, 'rgba(0,0,0,0)'); r.fillStyle = lg; r.fillRect(0, 0, PW, RH);
+      g.drawImage(rc, 80, 80 + PH + 6); d.appendChild(cv); }
+    const ink = dark ? '' : `color:${e.ink}`;
+    d.insertAdjacentHTML('beforeend', `<div class="tx nm ${dark ? 'foil' : ''}" style="${ink}">${e.name}</div><div class="tx dt" style="color:${e.sub}">${e.when}</div><div class="tx vn" style="color:${e.sub}">${e.place}</div>
+      <div class="tx dl" style="color:${e.sub}">${e.label || 'DRESS CODE'}</div><div class="tx dr" style="color:${e.sub}">${(e.colours || []).length ? `<i style="background:${e.colours[0]}"></i><i style="background:${e.colours[1]}"></i>&nbsp; ` : ''}${e.dress}</div>`);
+    if (e.name.length > 8) d.querySelector('.nm').style.fontSize = Math.round(124 * 8.5 / e.name.length) + 'px';
+    { const dm = document.createElement('canvas'); dm.width = PW; dm.height = PH; dm.className = 'dim'; const g = dm.getContext('2d'); g.fillStyle = '#000'; g.fill(new Path2D(PSHAPE)); d.appendChild(dm); d._dim = dm; }
+    d.dataset.i = i; $('rail').appendChild(d); evEls.push(d);
+    const tint = dark || !(e.colours || []).length ? e.bg[0] : e.colours[0];
+    $('p3g').insertAdjacentHTML('beforeend', `<div class="abs" style="width:1080px;height:1920px;opacity:0;will-change:opacity;background:radial-gradient(60% 40% at 50% 47%, ${hexA(tint, .3)} 0%, ${hexA(tint, 0)} 100%)"></div>`);
+    $('dots').appendChild(document.createElement('i'));
+  }
+}
+
+// ================= PAGE 4 · VENUE =================
+let mapPaths = [], pin, pulse, mlabel;
+function buildMap() {
+  const m = $('map'), R = rng(61);
+  let s = `<defs>${goldStrDk('g4')}<clipPath id="mc4"><rect x="0" y="0" width="860" height="620" rx="30"/></clipPath>
+    <radialGradient id="pf4" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fbedc0"/><stop offset=".5" stop-color="#d6ac55"/><stop offset="1" stop-color="#8c6020"/></radialGradient></defs>
+    <g clip-path="url(#mc4)"><rect width="860" height="620" fill="#f7efe1"/>`;
+  for (let i = 0; i < 70; i++) { const x = R() * 860, y = R() * 620; s += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${(30 + R() * 50).toFixed(0)}" height="${(22 + R() * 36).toFixed(0)}" fill="none" stroke="#d9c6a2" stroke-width="1"/>`; }
+  s += `<ellipse cx="660" cy="150" rx="150" ry="95" fill="#e8ecd6" stroke="#c9b58c" stroke-width="1"/>`;
+  for (let i = 0; i < 16; i++) { const x = 560 + R() * 200, y = 90 + R() * 120; s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(7 + R() * 7).toFixed(0)}" fill="none" stroke="#9fb08a" stroke-width="1.2"/>`; }
+  s += `<path d="M-20,505 C190,455 360,585 530,545 S 820,455 900,485" fill="none" stroke="#b7cdc6" stroke-width="40"/>`;
+  for (let i = 0; i < 26; i++) { const x = -10 + i * 36; s += `<path d="M${x},${500 + Math.sin(i * .5) * 22} q8,-6 16,0 t16,0" fill="none" stroke="#7fa49b" stroke-width="1.2"/>`; }
+  s += `</g>`;
+  m.innerHTML = s;
+  const g = el('g', { 'clip-path': 'url(#mc4)' }, m);
+  const road = (d, w) => { [['#a88446', w + 4], ['#fbf6ec', w]].forEach(([c, sw]) => { const p = el('path', { d, fill: 'none', stroke: c, 'stroke-width': sw, 'stroke-linecap': 'round' }, g); mapPaths.push(p); }); };
+  road('M110,-20 L160,720', 14); road('M700,-20 L670,720', 14); road('M-20,560 L880,585', 14); road('M-20,130 L500,112', 12);
+  road('M-20,315 C250,285 500,365 880,305', 26); road('M360,-20 C380,190 420,500 450,720', 26);
+  mapPaths.forEach(p => { const L = p.getTotalLength(); p.dataset.len = L; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+  // compass rose
+  el('g', {}, m).innerHTML = `<g transform="translate(780,535)" opacity=".85"><circle r="38" fill="none" stroke="url(#g4)" stroke-width="1.2"/><path d="M0,-50 L7,0 L0,50 L-7,0Z M-50,0 L0,-7 L50,0 L0,7Z" fill="url(#g4)"/><text y="-56" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="20" fill="#8a6a3e">N</text></g>
+    <rect x="2" y="2" width="856" height="616" rx="30" fill="none" stroke="url(#g4)" stroke-width="4"/><rect x="14" y="14" width="832" height="592" rx="22" fill="none" stroke="url(#g4)" stroke-width="1.8"/>`;
+  pulse = el('circle', { cx: 100, cy: 100, r: 20, fill: 'none', stroke: '#b8893a', 'stroke-width': 3 }, $('mpulse'));
+  el('ellipse', { cx: 432, cy: 340, rx: 20, ry: 6, fill: '#3a2010', opacity: .2 }, m);
+  pin = el('g', {}, m);
+  pin.innerHTML = `<g transform="translate(432,336)"><path d="M0,0 C-10,-26 -42,-42 -42,-74 A42,42 0 1 1 42,-74 C42,-42 10,-26 0,0Z" fill="url(#pf4)" stroke="#8c6020" stroke-width="2"/><circle cy="-74" r="15" fill="#4a1020"/></g>`;
+  mlabel = el('g', {}, m);
+  mlabel.innerHTML = `<rect x="-200" y="-36" width="400" height="72" rx="36" fill="#fffaf0" stroke="url(#g4)" stroke-width="2"/><text y="11" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="30" fill="#4a1020"></text>`;
+  mlabel.querySelector('text').textContent = DATA.venue; $('mtop').append(pin, mlabel);
+  const sl = $('seal4'); sl.innerHTML = `<defs>${goldStr('sg')}<radialGradient id="sf" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fbedc0"/><stop offset=".45" stop-color="#d6ac55"/><stop offset="1" stop-color="#8c6020"/></radialGradient></defs>
+    <circle cx="60" cy="60" r="54" fill="url(#sg)"/><circle cx="60" cy="60" r="47" fill="url(#sf)"/><text x="60" y="74" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="600" font-size="38" fill="#5a3a12">${(DATA.groomFirst ? DATA.groom : DATA.bride)[0]}&amp;${(DATA.groomFirst ? DATA.bride : DATA.groom)[0]}</text>`;
+}
+
+// ================= PAGE 4 · PULL THE TASSEL, THE MAP UNROLLS =================
+const MAPY = 410, MAPH = 620;
+const roll = { u: 0, from: 0, to: 0, t0: -99, drag: false, done: false, doneT: -99, u0: 0 };
+function buildRoll() {
+  const roller = id => `<defs><linearGradient id="rv${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e0812"/><stop offset=".32" stop-color="#8a2a40"/><stop offset=".48" stop-color="#b65266"/><stop offset=".7" stop-color="#5a1426"/><stop offset="1" stop-color="#25060e"/></linearGradient>
+    <linearGradient id="rg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4812"/><stop offset=".35" stop-color="#f6e3a6"/><stop offset=".55" stop-color="#d6ac55"/><stop offset="1" stop-color="#5a360a"/></linearGradient>
+    <filter id="rs${id}" x="-5%" y="-40%" width="110%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#3a1408" flood-opacity=".35"/></filter></defs>
+    <g filter="url(#rs${id})"><rect x="60" y="14" width="880" height="36" rx="6" fill="url(#rv${id})"/>
+    ${[110, 500, 890].map(x => `<rect x="${x - 12}" y="12" width="24" height="40" rx="3" fill="url(#rg${id})"/><rect x="${x - 3}" y="12" width="6" height="40" fill="#5a360a" opacity=".35"/>`).join('')}
+    <rect x="40" y="8" width="24" height="48" rx="5" fill="url(#rg${id})"/><rect x="936" y="8" width="24" height="48" rx="5" fill="url(#rg${id})"/>
+    <circle cx="28" cy="32" r="15" fill="url(#rg${id})"/><circle cx="972" cy="32" r="15" fill="url(#rg${id})"/>
+    <circle cx="13" cy="32" r="7" fill="url(#rg${id})"/><circle cx="987" cy="32" r="7" fill="url(#rg${id})"/></g>`;
+  $('rollT').innerHTML = roller('T'); $('rollB').innerHTML = roller('B');
+  let fr = '';
+  for (let i = 0; i <= 26; i++) { const x = 58 + i * 44 / 26, ex = 80 + (x - 80) * 1.5, ey = 222 - Math.abs(x - 80) * .5 + (i % 3) * 4; fr += `<path d="M${x.toFixed(1)},114 Q${((x + ex) / 2).toFixed(1)},170 ${ex.toFixed(1)},${ey.toFixed(1)}" fill="none" stroke="${i % 4 === 1 ? '#7a1a30' : 'url(#tg)'}" stroke-width="2.4" stroke-linecap="round"/>`; }
+  $('tas').innerHTML = `<defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5218"/><stop offset=".45" stop-color="#f6e3a6"/><stop offset=".7" stop-color="#c9a050"/><stop offset="1" stop-color="#6e4812"/></linearGradient></defs>
+    <path d="M80,0 L80,62" stroke="url(#tg)" stroke-width="5"/><circle cx="80" cy="68" r="11" fill="url(#tg)"/>
+    <path d="M63,84 Q80,72 97,84 L101,110 Q80,118 59,110Z" fill="url(#tg)"/><rect x="57" y="106" width="46" height="9" rx="3" fill="#6e1628"/>${fr}`;
+}
+function rollU(t) {
+  if (roll.drag) return roll.u;
+  const x = prog(t, roll.t0, roll.t0 + .85), u = lerp(roll.from, roll.to, eout4(x));
+  if (x >= 1 && roll.to === 1 && !roll.done) { roll.done = true; roll.doneT = roll.t0 + .85; if (navigator.vibrate) navigator.vibrate(15); }
+  return u;
+}
+function releaseRoll(to) { roll.from = roll.u; roll.to = to; roll.t0 = now(); roll.drag = false; }
+
+// ================= PETALS (with depth) =================
+const FX = $('fx').getContext('2d');
+function petalSprite(blur, hue) {
+  const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d');
+  if ('filter' in g && blur) g.filter = `blur(${blur}px)`;
+  g.translate(48, 48);
+  const gr = g.createRadialGradient(0, 26, 2, 0, 0, 40);
+  gr.addColorStop(0, hue ? '#8a1a2c' : '#6e0a1c'); gr.addColorStop(.6, hue ? '#d66a78' : '#b51d38'); gr.addColorStop(1, hue ? '#f2b5bd' : '#e05a70');
+  g.fillStyle = gr; g.beginPath(); g.moveTo(0, 30); g.bezierCurveTo(26, 16, 26, -22, 4, -30); g.quadraticCurveTo(0, -24, -4, -30); g.bezierCurveTo(-26, -22, -26, 16, 0, 30); g.fill();
+  const hl = g.createLinearGradient(-20, -20, 10, 10); hl.addColorStop(0, 'rgba(255,255,255,.28)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = hl; g.fill();
+  return c;
+}
+const PS = [petalSprite(0, 0), petalSprite(0, 1), petalSprite(5, 0), petalSprite(5, 1)];
+const RP = rng(77);
+const petals = Array.from({ length: 16 }, (_, i) => { const near = i % 6 === 0; return { x: RP() * 1080, t0: RP() * 16, v: near ? 230 : 70 + RP() * 70, amp: 30 + RP() * 50, f: .5 + RP() * .8, ph: RP() * 6.28, rv: (RP() - .5) * 2, flip: 1 + RP() * 2, s: near ? 70 + RP() * 30 : 18 + RP() * 22, near, hue: RP() < .45 ? 1 : 0 }; });
+function flowerSprite(kind, blur) {
+  const c = document.createElement('canvas'); c.width = c.height = 140; const g = c.getContext('2d');
+  if ('filter' in g && blur) g.filter = `blur(${blur}px)`;
+  g.translate(70, 70); const R = rng(kind.length * 7 + 3);
+  if (kind === 'rose' || kind === 'pink') {
+    const C = kind === 'rose' ? ['#5e0716', '#a3122c', '#d8354f'] : ['#9c3048', '#e07a8e', '#f8c3cc'];
+    for (let i = 0; i < 26; i++) {
+      const a = i * 2.399, u = i / 26, rr = 52 * (1 - u * .8), d = rr * .42;
+      g.save(); g.rotate(a); g.translate(0, -d);
+      const gr = g.createRadialGradient(0, rr * .5, 2, 0, 0, rr * .9); gr.addColorStop(0, C[0]); gr.addColorStop(.55, C[1]); gr.addColorStop(1, C[2]);
+      g.shadowColor = 'rgba(40,0,10,.35)'; g.shadowBlur = 5; g.fillStyle = gr;
+      g.beginPath(); g.ellipse(0, 0, rr * .62, rr * .5, 0, 0, 7); g.fill(); g.restore();
+    }
+    g.strokeStyle = C[0]; g.lineWidth = 2; g.beginPath(); for (let k = 0; k < 40; k++) { const a = k * .45, r = 2 + k * .32; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.stroke();
+  } else if (kind === 'marigold' || kind === 'yellow') {
+    const C = kind === 'marigold' ? ['#a8420a', '#f07a12', '#ffb43a'] : ['#b06a08', '#f5b41c', '#ffe27a'];
+    for (let i = 200; i >= 0; i--) {
+      const a = i * 2.399, r = Math.sqrt(i / 200) * 50;
+      g.save(); g.rotate(a); g.translate(0, -r);
+      const gr = g.createLinearGradient(0, 8, 0, -8); gr.addColorStop(0, C[0]); gr.addColorStop(.5, C[1]); gr.addColorStop(1, C[2]);
+      g.shadowColor = 'rgba(80,30,0,.3)'; g.shadowBlur = 3; g.fillStyle = gr;
+      g.beginPath(); g.ellipse(0, 0, 6.5 + R() * 2, 8 + R() * 2, 0, 0, 7); g.fill(); g.restore();
+    }
+  } else { // motia (white jasmine)
+    for (let i = 0; i < 6; i++) {
+      g.save(); g.rotate(i / 6 * 6.283 + .2); g.translate(0, -24);
+      const gr = g.createLinearGradient(0, 22, 0, -24); gr.addColorStop(0, '#e9e4d4'); gr.addColorStop(.5, '#ffffff'); gr.addColorStop(1, '#fbf8ef');
+      g.shadowColor = 'rgba(60,50,30,.3)'; g.shadowBlur = 5; g.fillStyle = gr;
+      g.beginPath(); g.moveTo(0, 22); g.bezierCurveTo(16, 10, 13, -18, 0, -26); g.bezierCurveTo(-13, -18, -16, 10, 0, 22); g.fill(); g.restore();
+    }
+    g.fillStyle = '#e8c34a'; g.beginPath(); g.arc(0, 0, 7, 0, 7); g.fill(); g.fillStyle = '#b9a03a'; g.beginPath(); g.arc(1, 1, 3, 0, 7); g.fill();
+  }
+  return c;
+}
+const FKINDS = ['rose', 'marigold', 'motia', 'pink', 'yellow', 'motia', 'rose', 'marigold'];
+const FS = {}; FKINDS.forEach(k => { FS[k] = [flowerSprite(k, 0), flowerSprite(k, 6)]; });
+const RF = rng(91);
+const flowers = Array.from({ length: 18 }, (_, i) => { const near = i % 6 === 2; return { k: FKINDS[i % FKINDS.length], x: 40 + RF() * 1000, t0: RF() * 18, v: near ? 210 : 75 + RF() * 70, amp: 25 + RF() * 45, f: .4 + RF() * .6, ph: RF() * 6.28, rv: (RF() - .5) * 1.2, s: near ? 150 + RF() * 40 : 62 + RF() * 38, near }; });
+// ================= PARTICLES · flower burst, gold flakes, glints =================
+const parts = [], RQ = rng(123);
+function spawn(o) { parts.push(Object.assign({ t0: now(), vx: 0, vy: 0, g: 0, rot: 0, vr: 0, s: 10, grow: 0, life: 1 }, o)); }
+function burst(x, y) {
+  const K = ['rose', 'marigold', 'motia', 'pink', 'yellow'];
+  for (let i = 0; i < 36; i++) { const a = RQ() * 6.283, v = 420 + RQ() * 1150; spawn({ k: 'fl', spr: FS[K[i % 5]][0], x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 260, g: 760, rot: RQ() * 6, vr: (RQ() - .5) * 6, s: 44 + RQ() * 40, grow: 1.3 + RQ(), life: 1.7 + RQ() * .6 }); }
+  for (let i = 0; i < 28; i++) { const a = RQ() * 6.283, v = 320 + RQ() * 950; spawn({ k: 'fl', spr: PS[i % 2], x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 200, g: 620, rot: RQ() * 6, vr: (RQ() - .5) * 8, s: 30 + RQ() * 30, grow: 1.2, life: 1.9 }); }
+  for (let i = 0; i < 80; i++) { const a = RQ() * 6.283, v = 200 + RQ() * 1100; spawn({ k: 'sp', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 320, s: 3 + RQ() * 5, life: .7 + RQ() * .8 }); }
+}
+function flakes(x, y, n) { for (let i = 0; i < n; i++) spawn({ k: 'fk', x: x + (RQ() - .5) * 60, y: y + (RQ() - .5) * 30, vx: (RQ() - .5) * 340, vy: -140 - RQ() * 260, g: 1500, rot: RQ() * 6, vr: (RQ() - .5) * 18, s: 7 + RQ() * 11, life: .9 + RQ() * .4, hue: RQ() }); }
+function sparkle(x0, x1, y0, y1, n) { for (let i = 0; i < n; i++) spawn({ k: 'st', x: lerp(x0, x1, RQ()), y: lerp(y0, y1, RQ()), vy: -24, s: 14 + RQ() * 22, life: .5 + RQ() * .6, t0: now() + RQ() * .7 }); }
+function drawParts(t) {
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i], a = t - p.t0;
+    if (a > p.life) { parts.splice(i, 1); continue; } if (a < 0) continue;
+    const x = p.x + p.vx * a, y = p.y + p.vy * a + .5 * p.g * a * a, f = a / p.life, al = f < .7 ? 1 : 1 - (f - .7) / .3, g = FX;
+    g.save(); g.translate(x, y);
+    if (p.k === 'fl') { const s = p.s * (1 + p.grow * a); g.rotate(p.rot + p.vr * a); g.globalAlpha = al; g.drawImage(p.spr, -s / 2, -s / 2, s, s); }
+    else if (p.k === 'fk') { g.rotate(p.rot + p.vr * a); g.scale(1, Math.cos(p.vr * a * .6)); g.globalAlpha = al; g.fillStyle = p.hue < .5 ? '#e9c879' : p.hue < .8 ? '#b8893a' : '#fff3c4'; g.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .66); }
+    else if (p.k === 'sp') { g.globalCompositeOperation = 'lighter'; g.globalAlpha = al; g.fillStyle = '#ffe6a8'; g.beginPath(); g.arc(0, 0, p.s * (1 - f * .6), 0, 6.283); g.fill(); }
+    else star(g, 0, 0, p.s * Math.sin(Math.PI * f), 1);
+    g.restore();
+  }
+}
+let FLASH = null;
+function drawPetals(t, amt) {
+  FX.clearRect(0, 0, 1080, 1920);
+  if (amt > 0) drawAmbient(t, amt);
+  if (opened) { // the burst of light when the seal breaks
+    const O = t - tapT, fl = O < .86 ? prog(O, .7, .86) : 1 - prog(O, .86, 1.8);
+    if (fl > 0) { if (!FLASH) { FLASH = FX.createRadialGradient(540, 1040, 0, 540, 1040, 1250); FLASH.addColorStop(0, 'rgba(255,253,240,.92)'); FLASH.addColorStop(.4, 'rgba(255,236,190,.65)'); FLASH.addColorStop(1, 'rgba(255,214,150,.12)'); }
+      FX.globalAlpha = fl; FX.fillStyle = FLASH; FX.fillRect(0, 0, 1080, 1920); FX.globalAlpha = 1; }
+  }
+  drawParts(t);
+}
+function drawAmbient(t, amt) {
+  const items = [];
+  for (const p of petals) { const dt = ((t - p.t0) % 16 + 16) % 16, y = -80 + p.v * dt; if (y < 2000) items.push([p.near ? 1 : 0, () => {
+    const x = p.x + Math.sin(dt * p.f + p.ph) * p.amp;
+    FX.save(); FX.translate(x, y); FX.rotate(p.ph + p.rv * dt); FX.scale(Math.cos(dt * p.flip + p.ph), 1); FX.globalAlpha = amt * (p.near ? .55 : .9);
+    FX.drawImage(PS[(p.near ? 2 : 0) + p.hue], -p.s / 2, -p.s / 2, p.s, p.s); FX.restore(); }]); }
+  for (const f of flowers) { const dt = ((t - f.t0) % 18 + 18) % 18, y = -100 + f.v * dt; if (y < 2040) items.push([f.near ? 1 : 0, () => {
+    const x = f.x + Math.sin(dt * f.f + f.ph) * f.amp;
+    FX.save(); FX.translate(x, y); FX.rotate(f.ph + f.rv * dt); FX.scale(1, .82 + .18 * Math.cos(dt * 1.3 + f.ph)); FX.globalAlpha = amt * (f.near ? .5 : 1);
+    FX.drawImage(FS[f.k][f.near ? 1 : 0], -f.s / 2, -f.s / 2, f.s, f.s); FX.restore(); }]); }
+  items.sort((a, b) => a[0] - b[0]).forEach(([, draw]) => draw());
+}
+
+// ================= FILL IN THE DETAILS =================
+$('n1').textContent = DATA.groomFirst ? DATA.groom : DATA.bride; $('n2').textContent = DATA.groomFirst ? DATA.bride : DATA.groom;
+if (DATA.request) $('req').innerHTML = DATA.request;
+if (DATA.eventsLabel) $('p3h').textContent = DATA.eventsLabel; if (DATA.eventsTitle) $('p3t').textContent = DATA.eventsTitle;
+const setLine = (id, text) => { const e = $(id), urdu = /[\u0600-\u06FF]/.test(text); e.textContent = text; e.classList.toggle('ur', urdu); e.classList.toggle('lat', !urdu); };
+setLine('p1top', DATA.greeting); setLine('bism', DATA.blessing); setLine('p4u', DATA.closingLine); $('cdcap').textContent = DATA.countdownLine;
+$('dW').innerHTML = `${DATA.weekday}<i>${DATA.time}</i>`; $('dD').textContent = DATA.day; $('dM').innerHTML = `${DATA.month}<i>${DATA.year}</i>`;
+$('venue').textContent = (DATA.dateVenue || DATA.venue).toUpperCase(); $('city').textContent = DATA.dateCity || DATA.city;
+$('p4t').textContent = DATA.venue; $('p4c').textContent = DATA.city; if (DATA.hosts && DATA.hosts.length) { $('p4f').classList.add('hosts'); $('p4f').innerHTML = `<b class="ur">${DATA.hostsTitle || 'With love'}</b>` + DATA.hosts.map(h => `<span>${h}</span>`).join(''); } else $('p4f').textContent = `With love, ${DATA.families}`;
+document.title = `${DATA.groomFirst ? DATA.groom : DATA.bride} & ${DATA.groomFirst ? DATA.bride : DATA.groom} · Shaadi Mubarak`;
+const WD = new Date(DATA.weddingDate);
+$('bMap').href = DATA.mapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DATA.venue + ', ' + DATA.city)}`;
+{ const nums = [].concat(DATA.rsvpWhatsApp || []).filter(Boolean), A = DATA.groomFirst ? DATA.groom : DATA.bride, B = DATA.groomFirst ? DATA.bride : DATA.groom;
+  const msg = encodeURIComponent(`Assalam o Alaikum! We will be there for ${A} & ${B}'s wedding.`), show = n => '0' + n.slice(2, 5) + ' ' + n.slice(5);
+  $('bMap').style.width = '356px';
+  ['bRsvp', 'bRsvp2'].forEach((id, i) => { if (nums[i]) { $(id).href = `https://wa.me/${nums[i]}?text=${msg}`; $(id).textContent = show(nums[i]); } else $(id).style.display = 'none'; });
+  if (nums.length === 1) { $('bRsvp').style.left = '170px'; $('bRsvp').style.width = '740px'; }
+  $('rsvpCap').textContent = nums.length ? `RSVP ON WHATSAPP${DATA.rsvpName ? ' · ' + DATA.rsvpName.toUpperCase() : ''}` : '';
+  if (!nums.length) { $('bMap').style.width = '740px'; $('bCal').style.top = '1292px'; $('bCal').style.left = '170px'; $('bCal').style.width = '740px'; } }
+{ const f = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + 'T' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + '00';
+  $('bCal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(DATA.bride + ' & ' + DATA.groom + ' · Shaadi')}&dates=${f(WD)}/${f(new Date(WD.getTime() + 4 * 3600e3))}&location=${encodeURIComponent(DATA.dateVenue ? DATA.dateVenue + ' ' + DATA.dateCity : DATA.venue + ', ' + DATA.city)}`; }
+const pad = n => String(n).padStart(2, '0');
+function show(id, t, a, d = .7, rise = 18) { const e = typeof id === 'string' ? $(id) : id, x = eout(prog(t, a, a + d)); e.style.opacity = x; e.style.transform = `translateY(${(1 - x) * rise}px)`; return x; }
+function wipe(id, t, a, d) { const e = $(id), x = eio(prog(t, a, a + d)), p = x * 125; e.style.webkitMaskImage = e.style.maskImage = x >= 1 ? 'none' : `linear-gradient(90deg, #000 ${p - 25}%, transparent ${p}%)`; }
+
+// ================= STATE =================
+const stage = $('stage');
+let S = 1, OX = 0, OY = 0;
+function fit() { const w = innerWidth, h = innerHeight; S = Math.min(w / 1080, h / 1920); OX = (w - 1080 * S) / 2; OY = (h - 1920 * S) / 2; stage.style.transform = `translate(${OX}px,${OY}px) scale(${S})`; }
+addEventListener('resize', fit); fit();
+let clock = null, demo = false;
+const T0 = performance.now();
+const now = () => clock ?? (performance.now() - T0) / 1000;
+let page = 1, opened = false, tapT = -99;
+const enter = { 2: -99, 3: -99, 4: -99 };
+let trans = null, ci = 0, ciFrom = 0, ciT = -99, drag = 0, wheelLock = 0;
+const BG = { 1: '#dccab0', 2: '#efe4d2', 3: '#eedccf', 4: '#efe4d2' };
+function go(to) { if (trans || page < 2 || to < 2 || to > 4 || to === page) return; const t = now(); trans = { from: page, to, t0: t, dir: to > page ? 1 : -1 }; if (enter[to] < 0) enter[to] = t + .3; page = to; }
+function openCard() { if (opened) return; opened = true; tapT = now(); }
+function carPos(t) { return lerp(ciFrom, ci, eio(prog(t, ciT, ciT + .5))) - drag / 620; }
+function toCard(n) { const t = now(), p = carPos(t); drag = 0; ci = clamp(n, 0, EV.length - 1); ciFrom = p; ciT = t; }
+
+// ================= TOUCH (touch events, so the host app cannot take the swipe) =================
+const toStage = (cx, cy) => [(cx - OX) / S, (cy - OY) / S];
+let g0 = null, burstDone = false;
+const NW = { n1: 640, n2: 640 };
+function gStart(x, y) {
+  const [sx, sy] = toStage(x, y); g0 = { x, y, h: null, m: null };
+  if (page === 2 && scr.on && !scr.done && sx > SC.x - 20 && sx < SC.x + SC.w + 20 && sy > SC.y - 30 && sy < SC.y + SC.h + 30) { g0.m = 'scr'; scr.last = null; scratchAt(sx, sy); }
+  else if (page === 4 && !trans && !roll.done && sx > 60 && sx < 1020 && sy > MAPY - 90 && sy < MAPY + MAPH * roll.u + 330) { g0.m = 'pull'; roll.u0 = rollU(now()); roll.u = roll.u0; roll.drag = true; }
+}
+function gMove(x, y) {
+  if (!g0) return; const dx = x - g0.x, dy = y - g0.y;
+  if (g0.m === 'scr') { const [sx, sy] = toStage(x, y); return scratchAt(sx, sy); }
+  if (g0.m === 'pull') { roll.u = clamp(roll.u0 + dy / S / 560); return; }
+  if (g0.h === null && Math.hypot(dx, dy) > 8) g0.h = Math.abs(dx) > Math.abs(dy);
+  if (g0.h && page === 3 && !trans) { if (drag === 0) { ci = Math.round(carPos(now())); ciFrom = ci; ciT = -99; } drag = dx / S; }
+}
+function gEnd(x, y, target) {
+  if (!g0) return; const dx = x - g0.x, dy = y - g0.y, d = Math.hypot(dx, dy), [sx, sy] = toStage(x, y);
+  if (g0.m === 'scr') { scr.last = null; checkScr(); g0 = null; return; }
+  if (g0.m === 'pull') { releaseRoll(roll.u > .12 || d < 12 ? 1 : 0); g0 = null; return; }
+  if (g0.h && page === 3) { if (Math.abs(drag) > 70) toCard(ci + (drag < 0 ? 1 : -1)); else toCard(ci); }
+  else if (d < 12) tap(sx, sy, target);
+  else if (!g0.h && Math.abs(dy) > 40) { if (page === 1) { if (dy < 0) openCard(); } else go(page + (dy < 0 ? 1 : -1)); }
+  g0 = null;
+}
+function tap(sx, sy, target) {
+  if (page === 1) return openCard();
+  if (target && target.closest && target.closest('a')) return;
+  if (page === 4 && !roll.done && !trans) return releaseRoll(1);
+  if (page === 3) {
+    if (target && target.closest && target.closest('#prev')) return toCard(ci - 1);
+    if (target && target.closest && target.closest('#next')) return toCard(ci + 1);
+    if (sy > 1620 && sy < 1690) { const n = EV.length, x0 = 540 - n * 17; const k = Math.floor((sx - x0) / 34); if (k >= 0 && k < n) return toCard(k); }
+    if (sy > 380 && sy < 1420 && (sx < 220 || sx > 860)) return toCard(ci + (sx < 540 ? -1 : 1));
+  }
+  if (sy > 1640 && page < 4) go(page + 1);
+}
+let touchMode = false;
+addEventListener('touchstart', e => { touchMode = true; const p = e.changedTouches[0]; gStart(p.clientX, p.clientY); }, { passive: true });
+addEventListener('touchmove', e => { e.preventDefault(); const p = e.changedTouches[0]; gMove(p.clientX, p.clientY); }, { passive: false });
+addEventListener('touchend', e => { const p = e.changedTouches[0]; gEnd(p.clientX, p.clientY, e.target); }, { passive: true });
+addEventListener('touchcancel', () => { if (g0 && g0.m === 'pull') releaseRoll(roll.u > .12 ? 1 : 0); if (g0 && g0.m === 'scr') scr.last = null; g0 = null; if (page === 3) toCard(Math.abs(drag) > 70 ? ci + (drag < 0 ? 1 : -1) : ci); });
+addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' && !touchMode) gStart(e.clientX, e.clientY); });
+addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && !touchMode) gMove(e.clientX, e.clientY); });
+addEventListener('pointerup', e => { if (e.pointerType !== 'touch' && !touchMode) gEnd(e.clientX, e.clientY, e.target); });
+addEventListener('wheel', e => { if (Math.abs(e.deltaY) < 20 || wheelLock > now()) return; wheelLock = now() + .9; if (page === 1) openCard(); else go(page + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
+addEventListener('keydown', e => {
+  if (page === 1 && /Enter| |ArrowDown/.test(e.key)) openCard();
+  else if (e.key === 'ArrowDown') go(page + 1); else if (e.key === 'ArrowUp') go(page - 1);
+  else if (page === 3 && e.key === 'ArrowRight') toCard(ci + 1); else if (page === 3 && e.key === 'ArrowLeft') toCard(ci - 1);
+});
+
+// ================= PAGES =================
+function renderP1(t) {
+  const O = opened ? t - tapT : -1, ch = opened ? eout(prog(O, 0, .7)) : 0, crack = opened ? eout(prog(O, .7, .95)) : 0, open = opened ? eio(prog(O, .8, 1.9)) : 0;
+  drawGlow(t, opened ? eio(prog(O, .8, 1.6)) : 0, ch * (1 - prog(O, 1.2, 2)));
+  const A = open * 84;
+  $('dl').style.transform = `rotateY(${A}deg)`; $('dr').style.transform = `rotateY(${-A}deg)`;
+  for (const e of document.querySelectorAll('.door .dk')) e.style.opacity = open;
+  $('gate').style.opacity = 1 - prog(O, 1.6, 2.1);
+  const sh = O >= 0 && O < .7 ? Math.sin(t * 70) * 2.4 * ch : 0, sc = 1 + .08 * ch * (1 - crack);
+  $('medL').style.transform = `translateX(${sh - crack * 18}px) rotate(${-crack * 8}deg) scale(${sc})`; $('medR').style.transform = `translateX(${sh + crack * 18}px) rotate(${crack * 8}deg) scale(${sc})`;
+  if (opened && O >= .72 && !burstDone) { burstDone = true; burst(540, 1040); if (navigator.vibrate) navigator.vibrate(35); }
+  const push = opened ? ein3(prog(O, 1.3, 2.5)) : 0;
+  $('p1').style.transform = `scale(${lerp(1, 1.02, eio(prog(t, 0, 4))) * lerp(1, 3.2, push)})`;
+  $('p1').style.opacity = opened ? 1 - prog(O, 2.2, 2.65) : 1;
+  drawDeco1(t, O, ch, open);
+  show('p1top', t, .2, 1.2, 10); show('p1inv', t, .5, 1, 14);
+  $('tap').style.opacity = (opened ? 1 - prog(O, 0, .3) : 1) * prog(t, 1, 1.6) * (.82 + .18 * Math.sin(t * 3));
+  $('p1top').style.backgroundPosition = `${100 * (1 - eio(prog(t % 8, 1, 3)))}% 0`;
+}
+function renderP2(L, t, sy) {
+  $('p2').style.transform = `translateY(${sy}px) scale(${lerp(1.12, 1, eout4(prog(L, 0, 1.4)))})`;
+  $('p2').style.opacity = prog(L, -.15, .35);
+  frame2Paths.forEach((p, i) => { if (p.closest('.sp') || p.closest('.fin')) return; const x = eio(prog(L, .2 + i * .1, 1.8 + i * .1)); if (p.getAttribute('stroke-dasharray') === '0 12') p.style.opacity = x; else p.style.strokeDashoffset = p.dataset.len * (1 - x); });
+  const sp = $('frame2').querySelector('.sp'), fn = $('frame2').querySelector('.fin');
+  sp.style.opacity = prog(L, 1.2, 2.4); fn.style.opacity = prog(L, 1.6, 2.0);
+  show('bism', L, .7, .9, 12);
+  { const e = $('tog'), x = eout(prog(L, 1.0, 2.0)); e.style.opacity = x; e.style.letterSpacing = `${lerp(.6, .32, x)}em`; }
+  wipe('n1', L, 1.3, 1.1);
+  { const e = $('amp'), x = prog(L, 2.2, 2.8); e.style.opacity = clamp(x * 1.5); e.style.transform = `scale(${lerp(.7, 1, back(x))})`; }
+  wipe('n2', L, 2.4, 1.2);
+  for (const [id, a, w, cy] of [['n1', 1.3, 1.1, 520], ['n2', 2.4, 1.2, 805]]) { // glints trail the pen
+    const x = eio(prog(L, a, a + w)), ex = (x * 125 - 14) / 100 * 1080;
+    if (x > 0 && x < 1 && Math.abs(ex - 540) < NW[id] / 2 && RQ() < .7) spawn({ k: 'st', x: ex + (RQ() - .5) * 24, y: cy + (RQ() - .5) * 140, vy: -30, s: 10 + RQ() * 16, life: .45 + RQ() * .4 });
+  }
+  D2.clearRect(0, 0, 1080, 1920); twinkle(D2, TW2, t, prog(L, 2, 3));
+  show('req', L, 3.4, .8); show('rule', L, 3.7, .7, 0);
+  // the gold plaque: scratch it to find the date
+  const pq = prog(L, 3.6, 4.2), D = scr.done ? t - scr.doneT : -1, sx = $('scr');
+  scr.on = pq > .6 && !trans;
+  sx.style.opacity = clamp(pq * 1.5) * (scr.done ? 1 - prog(D, 0, .5) : 1);
+  sx.style.transform = `scale(${scr.done ? lerp(1, 1.08, eout(prog(D, 0, .5))) : lerp(.86, 1, clamp(back(pq), 0, 1.1))})`;
+  show('date', L, 4.05, .1, 0); // only once the gold fully covers it
+  if (scr.done) { show('venue', D, .35, .7); show('city', D, .5, .7); show('cd', D, .8, .9, 22); show('cdcap', D, 1.2, .8); }
+  else ['venue', 'city', 'cd', 'cdcap'].forEach(id => $(id).style.opacity = 0);
+  const fi = $('finger'); fi.style.opacity = !scr.touched && !scr.done ? prog(L, 4.4, 4.9) * (.55 + .45 * Math.sin(t * 4)) : 0;
+  fi.style.transform = `translate(${500 + Math.sin(t * 2.2) * 260}px, ${1150 + Math.sin(t * 4.4) * 24}px)`;
+  const nowMs = demo ? WD.getTime() - (26 * 86400 + 4 * 3600 + 12 * 60 + 33) * 1000 + t * 1000 : Date.now();
+  const left = Math.max(0, Math.floor((WD.getTime() - nowMs) / 1000));
+  [Math.floor(left / 86400), Math.floor(left % 86400 / 3600), Math.floor(left % 3600 / 60), left % 60].forEach((v, i) => { const e = $('cd' + i), s = pad(v); if (e.textContent !== s) e.textContent = s; });
+  if (left === 0) $('cdcap').textContent = 'the big day is here';
+  const sh = L < 9 ? 100 * (1 - eio(prog(L, 2.6, 4.8))) : 100 * (1 - eio(prog((L - 9) % 7, 0, 2.2)));
+  document.querySelectorAll('#p2 .foil, #p2 .foil-dk').forEach(e => e.style.backgroundPosition = `${sh}% 0`);
+  const h = $('h2'); h.style.opacity = (scr.done ? prog(D, 1.9, 2.6) : 0) * (.6 + .4 * Math.sin(t * 2.6)); h.style.transform = `translateY(${Math.sin(t * 2.6) * 8}px)`;
+}
+function renderP3(L, t, sy) {
+  $('p3').style.transform = `translateY(${sy}px)`;
+  show('p3h', L, .2, .6); show('p3t', L, .3, .8);
+  const pos = carPos(t);
+  evEls.forEach((d, i) => {
+    const k = i - pos, ax = Math.abs(k), sg = Math.sign(k), m = Math.min(1, ax), inn = eout(prog(L, .35 + i * .12, 1.2 + i * .12));
+    const x = sg * (m * 370 + Math.max(0, ax - 1) * 170), rot = -sg * m * 42, z = -m * 250 - Math.max(0, ax - 1) * 120, fy = ax < .5 ? Math.sin(t * 1.4) * 8 * (1 - ax * 2) : 0;
+    d.style.opacity = inn; d._dim.style.opacity = .16 * m;
+    d.style.transform = `translateY(${(1 - inn) * 140 + fy}px) translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg)`;
+    d.style.zIndex = 10 - Math.round(ax * 2);
+  });
+  [...$('p3g').children].forEach((g, i) => g.style.opacity = (1 - clamp(Math.abs(i - pos))) * prog(L, .3, 1.2));
+  [...$('dots').children].forEach((d, i) => { const a = 1 - clamp(Math.abs(i - pos)); d.style.background = `rgba(184,137,58,${a})`; d.style.transform = `rotate(45deg) scale(${1 + .3 * a})`; });
+  show('dots', L, 1.1, .6, 0);
+  $('prev').style.opacity = EV.length < 2 ? 0 : prog(L, 1.2, 1.8) * (pos > .2 ? 1 : .25); $('next').style.opacity = EV.length < 2 ? 0 : prog(L, 1.2, 1.8) * (pos < EV.length - 1.2 ? 1 : .25);
+  const h = $('h3'); h.style.opacity = prog(L, 2.2, 2.9) * (.6 + .4 * Math.sin(t * 2.6)); h.style.transform = `translateY(${Math.sin(t * 2.6) * 8}px)`;
+  const sh = 100 * (1 - eio(prog((t % 6), 0, 2)));
+  document.querySelectorAll('#p3 .foil').forEach(e => e.style.backgroundPosition = `${sh}% 0`);
+}
+function renderP4(L, t, sy) {
+  $('p4').style.transform = `translateY(${sy}px)`;
+  show('p4h', L, .1, .6); show('p4t', L, .2, .8); show('p4c', L, .35, .7);
+  // the rolled scroll: pull the tassel and the map unrolls
+  const u = roll.u = rollU(t), yB = MAPY + MAPH * u + 20, ri = eout(prog(L, .3, 1.0)), M = roll.done ? t - roll.doneT : -1;
+  $('rollT').style.transform = `translateY(${MAPY - 52 - (1 - ri) * 40}px)`; $('rollB').style.transform = `translateY(${yB - 32 - (1 - ri) * 40}px)`;
+  $('rollT').style.opacity = $('rollB').style.opacity = ri;
+  $('mapWin').style.transform = `translateY(${-(1 - u) * MAPH}px)`; $('mapIn').style.transform = `translateY(${(1 - u) * MAPH}px)`; $('mapWin').style.opacity = u > .002 ? 1 : 0;
+  const th = roll.done ? .3 * Math.exp(-2.4 * M) * Math.sin(8 * M) : roll.drag ? 0 : .07 * Math.sin(t * 1.7);
+  const ts = $('tas'); ts.style.transform = `translateY(${yB + 12 - (1 - ri) * 40}px) rotate(${th}rad) scale(1.45)`;
+  ts.style.opacity = prog(L, .6, 1.1) * (roll.done ? 1 - prog(M, .9, 1.4) : 1);
+  const hn = $('p4hint'); hn.style.opacity = !roll.done && u < .04 && !roll.drag ? prog(L, 1.0, 1.5) * (.6 + .4 * Math.sin(t * 2.6)) : 0; hn.style.transform = `translateY(${Math.sin(t * 2.6) * 8}px)`;
+  mapPaths.forEach((p, i) => { const x = eio(prog(M, (i >> 1) * .1, .9 + (i >> 1) * .1)); p.style.strokeDashoffset = p.dataset.len * (1 - x); });
+  const b = prog(M, .7, 1.4); pin.setAttribute('transform', `translate(0,${-320 * (1 - bounce(b))})`); pin.style.opacity = b > 0 ? 1 : 0;
+  const ph = (t * .7) % 1; pulse.setAttribute('r', 18 + 60 * ph); pulse.setAttribute('opacity', M > 1.4 ? .8 * (1 - ph) : 0);
+  { const x = back(prog(M, 1.3, 1.8)); mlabel.setAttribute('transform', `translate(432,190) scale(${clamp(x, 0, 1.2)})`); mlabel.style.opacity = clamp(x); }
+  show('rsvpCap', M, 1.7, .6); ['bMap', 'bCal', 'bRsvp', 'bRsvp2'].forEach((id, i) => { const x = back(prog(M, 1.5 + i * .12, 2.1 + i * .12)); $(id).style.opacity = clamp(x); $(id).style.transform = `scale(${lerp(.8, 1, clamp(x, 0, 1.2))})`; $(id).style.pointerEvents = x > .5 ? 'auto' : 'none'; });
+  show('p4u', M, 2.0, .9); show('p4f', M, 2.2, .9); show('seal4', M, 2.4, .8);
+  $('p4u').style.backgroundPosition = `${100 * (1 - eio(prog(t % 7, 0, 2.4)))}% 0`;
+}
+
+// ================= LOOP =================
+function frame() {
+  const t = now();
+  if (opened && page === 1 && t - tapT >= 2.25) { page = 2; enter[2] = tapT + 2.25; }
+  const tr = trans ? eio(prog(t, trans.t0, trans.t0 + .75)) : 1;
+  if (trans && t >= trans.t0 + .75) trans = null;
+  const vis = { 1: page === 1 || (opened && t - tapT < 2.7) };
+  [2, 3, 4].forEach(p => vis[p] = page === p || !!(trans && trans.from === p));
+  const slide = p => !trans ? 0 : p === trans.to ? trans.dir * 1920 * (1 - tr) : p === trans.from ? -trans.dir * 1920 * tr : 0;
+  [1, 2, 3, 4].forEach(p => $('p' + p).style.display = vis[p] ? 'block' : 'none');
+  $('p1').style.zIndex = 5;
+  if (vis[1]) renderP1(t);
+  if (vis[2]) renderP2(t - enter[2], t, slide(2));
+  if (vis[3]) renderP3(t - enter[3], t, slide(3));
+  if (vis[4]) renderP4(t - enter[4], t, slide(4));
+  document.body.style.background = BG[page];
+  drawPetals(t, opened ? lerp(.6, page === 2 ? 1 : .75, prog(t - tapT, 1.2, 2.2)) : .6 * prog(t, .5, 1.5));
+  if (!demo) requestAnimationFrame(frame);
+}
+
+// ================= SCRIPTED DEMO (for recording a preview video) =================
+const DEMO = [{ t: 1.8, a: 'tap' }, { t: 8.3, a: 'scratch', d: 1.7 }, { t: 12.4, a: 'up' }, { t: 14.4, a: 'left' }, { t: 15.9, a: 'left' }, { t: 17.5, a: 'up' }, { t: 19.1, a: 'pull', d: .7 }];
+const scratchPath = u => { const q = u * 4.5, tri = 1 - Math.abs((q % 2) - 1); return [175 + 730 * tri, 1118 + 150 * u + 16 * Math.sin(u * 40)]; };
+let touchDot = null;
+window.DURATION = 24.2;
+window.renderAt = t => {
+  if (!demo) { demo = true; touchDot = document.createElement('div'); touchDot.style.cssText = 'position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.45);border:2px solid rgba(255,255,255,.95);box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:40;opacity:0'; stage.appendChild(touchDot); }
+  clock = t; let dot = null;
+  for (const e of DEMO) {
+    if (e.d) { // finger drags: scratching the gold, pulling the tassel
+      if (t < e.t - .2 || e.end) continue;
+      const u = Math.min(1, (t - e.t) / e.d), fa = clamp(Math.min((t - e.t + .2) * 6, (1 - u) * 10));
+      if (e.a === 'scratch') { if (t < e.t) { dot = [...scratchPath(0), fa]; continue; } const [x, y] = scratchPath(u); scratchAt(x, y); dot = [x, y, fa]; if (u >= 1) { scr.last = null; checkScr(); e.end = true; } }
+      if (e.a === 'pull') { if (t < e.t) { dot = [540, MAPY + 20 + 200, fa]; continue; } if (!e.go) { e.go = true; roll.u0 = rollU(t); roll.drag = true; } roll.u = roll.u0 + .5 * eio(u); dot = [540, MAPY + MAPH * roll.u + 20 + 200, fa]; if (u >= 1) { releaseRoll(1); e.end = true; } }
+      continue;
+    }
+    if (t >= e.t && !e.done) { e.done = true; if (e.a === 'tap') openCard(); if (e.a === 'up') go(page + 1); if (e.a === 'left') toCard(ci + 1); }
+    const u = (t - e.t + .25) / .6;
+    if (u > 0 && u < 1) dot = e.a === 'tap' ? [540, 1040, Math.sin(Math.PI * u)] : e.a === 'up' ? [540, lerp(1560, 960, eio(u)), Math.sin(Math.PI * u)] : [lerp(830, 250, eio(u)), 900, Math.sin(Math.PI * u)];
+  }
+  touchDot.style.opacity = dot ? dot[2] : 0; if (dot) { touchDot.style.left = dot[0] + 'px'; touchDot.style.top = dot[1] + 'px'; }
+  frame();
+};
+const fontsIn = document.fonts ? Promise.race([Promise.all([document.fonts.load('italic 500 100px "Cormorant Garamond"'), document.fonts.load('600 100px "Cormorant Garamond"'), document.fonts.load('500 40px "Noto Nastaliq Urdu"', 'شادی')]), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
+Promise.all([fontsIn, buildGate(), buildSilk(), buildEvents()]).then(async () => {
+  buildCard(); buildMap(); buildRoll(); await buildScratch();
+  TW1 = samplePath($('frame1'), archPath(CX, Y0, AW + 36, AK + 12, 40, YB, false), 22, 5).concat(samplePath($('frame1'), archPath(CX, Y0, AW, AK, 7, YB), 10, 6));
+  await bakeFrame1();
+  TW2 = samplePath($('frame2'), archPath(F2.cx, F2.y0, F2.w, F2.k, 7, F2.yb), 22, 8);
+  const mc = document.createElement('canvas').getContext('2d'); mc.font = 'italic 500 214px "Cormorant Garamond", Georgia, serif';
+  NW.n1 = mc.measureText(DATA.bride).width; NW.n2 = mc.measureText(DATA.groom).width;
+  window.sceneReady = true; if (!/render/.test(location.search)) requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>
